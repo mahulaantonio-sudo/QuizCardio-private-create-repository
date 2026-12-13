@@ -413,7 +413,7 @@ Q(T, M + " cap. 29", "O tratamento de 1.ª linha da TVPC é:",
   "Se houver eventos apesar da terapêutica, considerar flecainida, simpatectomia cardíaca esquerda e/ou CDI. O CDI isolado pode desencadear tempestades arrítmicas por choques dolorosos.", 2)
 Q(T, M + " cap. 28", "Num atleta com pré-excitação na prova de esforço, a perda abrupta e completa da onda delta com o aumento da FC sugere:",
   "Via acessória de baixo risco (período refratário longo)", ["Via de alto risco", "Indicação imediata de CDI", "Taquicardia antidrómica"],
-  "A perda gradual não tem o mesmo valor. Se a perda não for abrupta, faz-se estudo eletrofisiológico.", 2)
+  "A perda gradual não tem o mesmo valor. Atenção: o consenso HRS 2024 sublinha que estes marcadores não invasivos podem não estratificar bem todos os doentes, e o estudo eletrofisiológico continua central nos jovens.", 2)
 Q(T, M + " cap. 28", "No estudo eletrofisiológico, que valor define via acessória de alto risco?",
   "Intervalo RR pré-excitado mais curto em FA (SPERRI) ≤ 250 ms", ["SPERRI ≥ 400 ms", "PR > 200 ms", "QRS < 100 ms"],
   "Uma condução AV rápida pela via acessória durante a FA pode degenerar em FV. Num atleta competitivo, a ablação é geralmente recomendada.", 2)
@@ -434,7 +434,7 @@ Q(T, ESC22, "Na suspeita de canalopatia num familiar falecido com autópsia norm
   "Em cerca de 1/3 a metade das famílias com SADS consegue-se um diagnóstico (ECG, prova de esforço, Holter, teste com ajmalina, genética).", 2)
 Q(T, M + " cap. 28", "No atleta, a pré-excitação intermitente no ECG (onda delta que aparece e desaparece) sugere:",
   "Via acessória com período refratário longo (baixo risco)", ["Via de alto risco", "Bloqueio de ramo", "Brugada intermitente"],
-  "Como na perda abrupta no esforço, a intermitência sugere que a via não conduz bem a frequências altas.", 2)
+  "Como na perda abrupta no esforço, a intermitência sugere que a via não conduz bem a frequências altas. O HRS 2024 admite, ainda assim, estudo eletrofisiológico (2a em < 18 anos, 2b em adultos).", 2)
 
 # ---------------------------------------------------------------- 8. Miocardite, pericardite e regresso ao desporto
 T = 8

@@ -176,6 +176,28 @@ const L = [
          [6, 'A ESC 2020 indicava 3–6 meses. As diretrizes ESC 2025 individualizam a decisão, com papel central da RMC.'],
          [12, 'Antes de regressar: sem sintomas, troponina e FEVE normais e sem arritmias no Holter de 24 h e na prova de esforço.'],
          [20, 'Repetir a RMC se a inicial mostrou edema ou fibrose. Com LGE persistente, a decisão é partilhada e o regresso progressivo.']] },
+/* 7 ------------------------------------------------------------- */
+{ id: 'wpw', t: 7, title: 'WPW no atleta (consenso HRS 2024)', dur: 36,
+  build(svg) {
+    const g = mk(svg, 'g', {}); let cur = '', upd = null;
+    const boxes = [['Padrão WPW no ECG', 200, 22, C.blue], ['Eco + história familiar', 200, 62, C.blue], ['Joga durante a avaliação', 200, 102, C.grn],
+      ['Estudo EF (< 18 a: classe 1)', 104, 146, C.org], ['Marcadores de alto risco?', 296, 146, C.red], ['Ablação (crio se septal)', 200, 190, C.red]];
+    const els = boxes.map(([t, x, y, c]) => { const e = mk(svg, 'g', { opacity: .12 }); mk(e, 'rect', { x: x - 86, y: y - 15, width: 172, height: 28, rx: 14, fill: c }); mk(e, 'text', { x, y: y + 4, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#fff' }, t); return e; });
+    const wrap = mk(svg, 'g', { opacity: 0 });
+    const tag = mk(svg, 'text', { x: 200, y: 22, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: C.ink }, '');
+    return t => {
+      const strips = t < 8;
+      if (strips) { const k = t < 4 ? 'wpw' : 'wpwloss'; if (k !== cur) { g.replaceChildren(); upd = strip(g, k, 20, 40, 360, 150, 5000); cur = k; } upd(Math.min(1, (t % 4) / 3.5)); tag.textContent = t < 4 ? 'PR curto + onda delta' : 'Perda abrupta no esforço: tranquilizadora, mas imperfeita'; }
+      g.setAttribute('opacity', strips ? 1 : 0); tag.setAttribute('opacity', strips ? 1 : 0);
+      els.forEach((e, i) => e.setAttribute('opacity', strips ? 0 : t > 8 + i * 4 ? 1 : .12));
+    };
+  },
+  caps: [[0, 'Pré-excitação: PR curto, onda delta e QRS largo. O risco é a FA conduzir muito rápido pela via e degenerar em FV.'],
+         [4, 'A perda abrupta da onda delta no esforço sugere via de baixo risco, mas o HRS 2024 lembra que estes marcadores não invasivos são imperfeitos.'],
+         [8, 'Todos fazem eco e história familiar (Ebstein, PRKAG2, dissincronia). Se assintomático, continua a jogar durante a avaliação.'],
+         [16, 'Estudo eletrofisiológico: recomendado com < 18 anos e padrão persistente, razoável nos adultos.'],
+         [22, 'Alto risco: TSV induzível, ERP da via ≤ 250 ms, SPERRI ≤ 250 ms ou vias múltiplas → ablação. Sem alto risco, a ablação continua a ser razoável.'],
+         [28, 'Nas vias septais, a crioablação protege o sistema de condução. Nas vias fasciculoventriculares não se ablaciona. Seguimento ≥ 1 ano: recorrência ~8%.']] },
 ];
 function play(host, lesson, onEnd) {
   host.innerHTML = `<div class="lesson"><svg viewBox="0 0 400 210" class="lsvg"></svg><div class="cap"></div>

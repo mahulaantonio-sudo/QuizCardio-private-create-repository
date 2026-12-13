@@ -7,9 +7,11 @@ const byId = Object.fromEntries(QS.map(q => [q.id, q]));
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const today = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); };
-const ICON = { 1: '🫀', 2: '⚡', 3: '🩺', 4: '📈', 5: '💥', 6: '🧬', 7: '🔌', 8: '🔥', 9: '🌀', 10: '🫁', 11: '💊', 12: '🚑' };
+const ICON = { 1: '🫀', 2: '⚡', 3: '🩺', 4: '📈', 5: '💥', 6: '🧬', 7: '🔌', 8: '🔥', 9: '🌀', 10: '🫁', 11: '💊', 12: '🚑', 13: '🔋' };
 const GUIDE = [
   ['Critérios Internacionais de ECG em atletas (IC25)', 'Drezner, Sharma, Papadakis et al. – BJSM, 2026', 'ECG do atleta, semáforo verde/amarelo/vermelho'],
+  ['HRS – Arritmias no atleta: avaliação, tratamento e regresso ao desporto', 'Lampert et al. – Heart Rhythm, 2024', 'Síncope, EV, canalopatias, FA, WPW, CDI e pacemaker'],
+  ['Heart Rhythm vol. 21 (2024) – artigos originais', 'Micra AV, Aveir DR, LEADR, PFA, FV idiopática, mapas de voltagem', 'Tema 13: eletrofisiologia e dispositivos'],
   ['AHA/ACC – Desporto competitivo em atletas com doença CV', 'Kim, Baggish, Levine et al. – JACC/Circulation, 2025', 'Elegibilidade e decisão partilhada'],
   ['ESC – Miocardite e pericardite', 'Eur Heart J, 2025', 'IMPS, RMC, regresso ao exercício'],
   ['EAPC/ACC – Atletas masters com achados CV anormais', 'Eur Heart J, 2026', 'Atletas ≥ 35 anos'],
@@ -24,6 +26,7 @@ const GUIDE = [
   ['Manual de Cardiologia Desportiva do COI', 'Wilson, Drezner, Sharma (eds.)', 'Base de todos os temas'],
 ];
 const CHANGELOG = [
+  ['3.1.0', 'Consenso HRS 2024 sobre arritmias no atleta e 18 artigos da Heart Rhythm 2024: +85 questões, novo tema 13 (eletrofisiologia, dispositivos e ablação) e nova lição animada sobre WPW no atleta.'],
   ['3.0.0', 'Nova app de Cardiologia Desportiva: 276 questões (85 com ECG ou ilustração), 12 temas, IC25 e AHA/ACC 2025, 6 lições animadas, mascote, XP, níveis, medalhas, repetição espaçada, exame simulado e desafio de ECG. O quiz de Harrison continua disponível.'],
 ];
 const BADGES = [
@@ -35,7 +38,7 @@ const BADGES = [
   ['streak7', '🌋', 'Imparável', '7 dias seguidos', s => s.streak >= 7],
   ['exam8', '🎓', 'Aprovado com distinção', 'Exame simulado ≥ 8/10', s => s.bestExam >= 8],
   ['perfect', '⭐', 'Perfeito', 'Uma sessão com 10/10', s => s.perfect],
-  ['allthemes', '🗺️', 'Explorador', 'Responder em todos os 12 temas', s => Object.keys(s.th).length >= 12],
+  ['allthemes', '🗺️', 'Explorador', 'Responder em todos os 13 temas', s => Object.keys(s.th).length >= 13],
   ['lessons', '🎬', 'Cinéfilo', 'Ver todas as lições', s => (s.lessons || []).length >= LESSONS.list.length],
 ];
 const LEVELS = ['Estagiário', 'Interno', 'Interno sénior', 'Especialista', 'Cardiologista desportivo', 'Consultor', 'Mestre do ECG', 'Lenda do Desporto'];
@@ -102,12 +105,12 @@ function home() {
     <button class="tile big t-red" data-m="daily"><span class="ic">🏃</span><b>Treino diário</b><small>20 questões · repetição espaçada</small></button>
     <button class="tile t-blue" data-m="ecg"><span class="ic">📈</span><b>Desafio ECG</b><small>15 traçados e imagens</small></button>
     <button class="tile t-purple" data-m="exam"><span class="ic">🎓</span><b>Exame simulado</b><small>40 questões · 50 min</small></button>
-    <button class="tile t-green" data-m="themes"><span class="ic">🗂️</span><b>Por tema</b><small>12 temas</small></button>
+    <button class="tile t-green" data-m="themes"><span class="ic">🗂️</span><b>Por tema</b><small>13 temas</small></button>
     <button class="tile t-orange" data-m="review"><span class="ic">🔁</span><b>Rever erros</b><small>${QS.filter(q => S.box[q.id] && S.box[q.id].b === 0).length} por rever</small></button>
     <button class="tile t-teal" data-m="lessons"><span class="ic">🎬</span><b>Lições animadas</b><small>${LESSONS.list.length} vídeos com legendas</small></button>
     <button class="tile t-grey" data-m="harrison"><span class="ic">📚</span><b>Quiz Harrison</b><small>cardiologia geral (v2)</small></button>
   </div>
-  <p class="small" style="text-align:center;margin-top:16px">${QS.length} questões · v${VERSION} · atualizado com IC25 e AHA/ACC 2025</p>`;
+  <p class="small" style="text-align:center;margin-top:16px">${QS.length} questões · v${VERSION} · atualizado com IC25, HRS 2024 e AHA/ACC 2025</p>`;
   requestAnimationFrame(() => { const x = app.querySelector('.xp i'); if (x) x.style.width = x.dataset.w + '%'; });
   app.querySelectorAll('.tile').forEach(t => t.onclick = () => {
     const m = t.dataset.m;

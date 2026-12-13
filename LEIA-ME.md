@@ -1,18 +1,18 @@
 # CardioSport – Quiz de Cardiologia Desportiva (Android)
 
-Versão 3.0.0. App de estudo de cardiologia desportiva, atualizada segundo as diretrizes internacionais em vigor (dezembro de 2026). Funciona sem internet.
+Versão 3.1.0. App de estudo de cardiologia desportiva, atualizada segundo as diretrizes internacionais em vigor (dezembro de 2026). Funciona sem internet.
 
 ## O que tem
-- **276 questões em 12 temas**: 191 escritas e 85 com imagem (traçados de ECG do atleta, painéis de extrassístoles em 4 derivações, esquemas de eco, RMC, angio-TC e DAE).
+- **361 questões em 13 temas**: 276 escritas e 85 com imagem (traçados de ECG do atleta, painéis de extrassístoles em 4 derivações, esquemas de eco, RMC, angio-TC e DAE).
 - **Modos**: treino diário (20 questões com repetição espaçada), desafio ECG, exame simulado (40 questões em 50 min), por tema e revisão de erros.
-- **6 lições animadas com legendas**: coração de atleta vs MCH, semáforo IC25, origem das EV, PCR em campo, TVPC na prova de esforço e regresso ao desporto após miocardite.
+- **7 lições animadas com legendas**: coração de atleta vs MCH, semáforo IC25, origem das EV, PCR em campo, TVPC na prova de esforço, regresso ao desporto após miocardite e WPW no atleta.
 - **Gamificação**: mascote animada (o Batimento), XP, níveis, sequência de dias, medalhas, confettis e sons.
 - **Progresso**: acerto por tema, gráfico dos últimos 14 dias e histórico de notas.
 - O **Quiz Harrison (v2)**, de cardiologia geral, continua disponível a partir do ecrã inicial.
 - Lembrete diário às 21h00.
 
 ## Fontes
-Manual de Cardiologia Desportiva do COI · Zorzi et al. 2023 (EV em atletas, SIC Sport) · Critérios Internacionais de ECG 2025 (IC25) · AHA/ACC 2025 (desporto competitivo) · ESC 2025 (miocardite/pericardite) · EAPC/ACC 2026 (atletas masters) · ESC 2020/2022/2023/2024. A lista completa está na app, em *Mais → Diretrizes e fontes*.
+Manual de Cardiologia Desportiva do COI · Consenso HRS 2024 (arritmias no atleta) e artigos da Heart Rhythm 2024 · Zorzi et al. 2023 (EV em atletas, SIC Sport) · Critérios Internacionais de ECG 2025 (IC25) · AHA/ACC 2025 (desporto competitivo) · ESC 2025 (miocardite/pericardite) · EAPC/ACC 2026 (atletas masters) · ESC 2020/2022/2023/2024. A lista completa está na app, em *Mais → Diretrizes e fontes*.
 
 ## Como obter o APK
 Cada envio (push) para a branch `main` compila o APK automaticamente no GitHub Actions (3–5 min):
@@ -30,6 +30,7 @@ src/                  código da app (editar aqui)
   style.css, index.tpl.html
 tools/
   bank_texto.py       questões escritas
+  bank_hrs2024.py     questões dos artigos Heart Rhythm 2024 (v3.1)
   bank_imagens.py     questões com imagem (geradas a partir das bibliotecas gráficas)
   build.py            junta tudo em app/src/main/assets/index.html
 VERSION               número da versão

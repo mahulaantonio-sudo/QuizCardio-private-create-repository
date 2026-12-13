@@ -1,5 +1,12 @@
 # Novidades
 
+## 3.1.0 – dezembro de 2026
+- **+85 questões (total: 361)**, baseadas nos artigos da *Heart Rhythm* vol. 21 (2024):
+  - **Consenso HRS 2024 sobre arritmias no atleta** (Lampert et al.): plano de emergência, PCR e CDI, síncope (tilt test não recomendado), EV, SQTL/TVPC/Brugada/QT curto, miocardiopatias, FA (ablação de 1.ª linha), WPW (estudo EF por idade, marcadores de alto risco, vias fasciculoventriculares), bradicardia e pacemaker.
+  - **Novo tema 13 – Eletrofisiologia, dispositivos e ablação**: Micra AV, Aveir DR, elétrodo LEADR, venoplastia, auditoria de radiação, carvedilol na FA, deteção de FA por tensiómetro, FV idiopática em adolescentes, mapas de voltagem guiados por RMC, predição de TV pós-enfarte, PFA a partir da grande veia cardíaca, peak frequency epicárdica, recorrência pós-ablação de WPW, pacing transvenoso (1959) e canais de potássio.
+- Nova lição animada: **WPW no atleta (HRS 2024)**.
+- Explicações das questões de WPW atualizadas com as ressalvas do HRS 2024 sobre os marcadores não invasivos.
+
 ## 3.0.0 – dezembro de 2026
 - A app passa a chamar-se **CardioSport** e é dedicada à cardiologia desportiva.
 - 276 questões em 12 temas, das quais 85 com imagem (ECG, painéis de EV, eco, RMC, angio-TC, DAE).
