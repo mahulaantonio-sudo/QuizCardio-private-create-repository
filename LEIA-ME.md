@@ -1,31 +1,48 @@
-# Quiz Cardio – aplicação Android
+# CardioSport – Quiz de Cardiologia Desportiva (Android)
 
-Quiz diário de cardiologia (Harrison, 19.ª ed., cap. 264–304). Versão 2.0: 253 questões em 10 temas, 53 delas com imagem (traçados de ECG, fonocardiogramas, pulso arterial e venoso), e 10 vídeos animados com legendas, um por tema.
+Versão 3.0.0. App de estudo de cardiologia desportiva, atualizada segundo as diretrizes internacionais em vigor (dezembro de 2026). Funciona sem internet.
 
-- 20 questões por dia, com nota de 0 a 10.
-- Dias 1–10: um tema por dia. Depois disso, as questões são aleatórias e as que errou aparecem mais vezes.
-- Cada erro é corrigido logo, com a explicação, o capítulo e um botão para o vídeo do tema.
-- Ficam guardados o histórico, a média e a percentagem de acerto por tema.
-- Há uma notificação diária às 21h00.
-- Funciona sem internet e o progresso fica guardado no telemóvel.
+## O que tem
+- **276 questões em 12 temas**: 191 escritas e 85 com imagem (traçados de ECG do atleta, painéis de extrassístoles em 4 derivações, esquemas de eco, RMC, angio-TC e DAE).
+- **Modos**: treino diário (20 questões com repetição espaçada), desafio ECG, exame simulado (40 questões em 50 min), por tema e revisão de erros.
+- **6 lições animadas com legendas**: coração de atleta vs MCH, semáforo IC25, origem das EV, PCR em campo, TVPC na prova de esforço e regresso ao desporto após miocardite.
+- **Gamificação**: mascote animada (o Batimento), XP, níveis, sequência de dias, medalhas, confettis e sons.
+- **Progresso**: acerto por tema, gráfico dos últimos 14 dias e histórico de notas.
+- O **Quiz Harrison (v2)**, de cardiologia geral, continua disponível a partir do ecrã inicial.
+- Lembrete diário às 21h00.
 
-## Opção A – Compilar sem instalar nada (GitHub)
-1. Crie uma conta gratuita em github.com e um repositório novo (pode ser privado).
-2. Escolha "uploading an existing file" e arraste **todo o conteúdo** desta pasta, incluindo a pasta `.github`. Depois clique em "Commit changes".
-3. Abra o separador **Actions**. A compilação "Compilar APK" começa sozinha e demora cerca de 3–5 minutos.
-4. Quando o ícone ficar verde, abra a execução e descarregue **QuizCardio-apk** em "Artifacts". Vem um .zip com o ficheiro .apk lá dentro.
-5. Passe o .apk para o telemóvel, abra-o e autorize "Instalar apps de origem desconhecida".
+## Fontes
+Manual de Cardiologia Desportiva do COI · Zorzi et al. 2023 (EV em atletas, SIC Sport) · Critérios Internacionais de ECG 2025 (IC25) · AHA/ACC 2025 (desporto competitivo) · ESC 2025 (miocardite/pericardite) · EAPC/ACC 2026 (atletas masters) · ESC 2020/2022/2023/2024. A lista completa está na app, em *Mais → Diretrizes e fontes*.
 
-> Nota: no Windows, a pasta `.github` às vezes fica oculta. Se não for enviada, crie no GitHub o ficheiro
-> `.github/workflows/build-apk.yml` (Add file → Create new file) e cole lá o conteúdo do ficheiro com o mesmo nome.
+## Como obter o APK
+Cada envio (push) para a branch `main` compila o APK automaticamente no GitHub Actions (3–5 min):
+1. Abra o separador **Releases** do repositório e descarregue `CardioSport.apk` da versão mais recente. Também está na branch `apk`.
+2. No telemóvel, abra o ficheiro e autorize "Instalar apps de origem desconhecida".
 
-## Opção B – Android Studio
-1. Abra o Android Studio e escolha File → Open, selecionando esta pasta. Espere que o Gradle termine a sincronização.
-2. Ligue o telemóvel por USB, com a depuração USB ativa, e carregue em ▶ Run.
-   Para ter um ficheiro APK: Build → Build App Bundle(s)/APK(s) → Build APK(s).
+Instalar por cima da versão anterior mantém o progresso guardado.
 
-## Personalizar
-- Hora do lembrete: altere `HOUR` e `MINUTE` em `app/src/main/java/pt/mahula/quizcardio/ReminderReceiver.java`.
-- Questões: estão em `app/src/main/assets/index.html`, no bloco `<script id="bank">`.
+## Estrutura do projeto
+```
+src/                  código da app (editar aqui)
+  app.js              lógica: modos, XP, repetição espaçada, ecrãs
+  engine.js           ECG do atleta, painéis de EV, ilustrações, mascote
+  lessons.js          lições animadas
+  style.css, index.tpl.html
+tools/
+  bank_texto.py       questões escritas
+  bank_imagens.py     questões com imagem (geradas a partir das bibliotecas gráficas)
+  build.py            junta tudo em app/src/main/assets/index.html
+VERSION               número da versão
+CHANGELOG.md          novidades de cada versão
+DIRETRIZES.md         diretrizes seguidas e plano de atualização
+```
+Para gerar a app localmente: `python3 tools/build.py`. O workflow corre-o antes de compilar.
+
+## Adicionar questões
+Em `tools/bank_texto.py`:
+```python
+Q(tema, "Referência", "Pergunta?", "Resposta certa", ["Errada 1", "Errada 2", "Errada 3"], "Explicação.", nivel)
+```
+A app baralha as opções. Depois de adicionar, suba o número em `VERSION` e registe a alteração em `CHANGELOG.md`.
 
 Requisito: Android 8.0 ou superior.

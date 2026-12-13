@@ -14,26 +14,33 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Gerar index.html a partir de src/ e do banco de questões
+        run: |
+          python3 tools/build.py
+          echo "APP_VERSION=$(cat VERSION)" >> $GITHUB_ENV
       - name: Compilar
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
-          cp app/build/outputs/apk/release/*.apk QuizCardio.apk
+          cp app/build/outputs/apk/release/*.apk CardioSport.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: QuizCardio-apk
-          path: QuizCardio.apk
+          name: CardioSport-apk
+          path: CardioSport.apk
       - name: Publicar Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.0.${{ github.run_number }}
-          name: Quiz Cardio 2.0 (build ${{ github.run_number }})
-          body: Abra este link no telemóvel, descarregue QuizCardio.apk e instale-o.
-          files: QuizCardio.apk
+          tag_name: v${{ env.APP_VERSION }}-build${{ github.run_number }}
+          name: CardioSport ${{ env.APP_VERSION }} (build ${{ github.run_number }})
+          body: Abra este link no telemóvel, descarregue CardioSport.apk e instale-o. Novidades em CHANGELOG.md.
+          files: CardioSport.apk
       - name: Guardar APK na branch apk
         run: |
-          mkdir /tmp/out && cp QuizCardio.apk /tmp/out/
+          mkdir /tmp/out && cp CardioSport.apk /tmp/out/
           git config user.name "github-actions" && git config user.email "actions@github.com"
-          git checkout --orphan apk && git rm -rf -q . && cp /tmp/out/QuizCardio.apk .
-          git add QuizCardio.apk && git commit -qm "APK build ${{ github.run_number }}" && git push -f origin apk
+          git checkout --orphan apk && git rm -rf -q . && cp /tmp/out/CardioSport.apk .
+          git add CardioSport.apk && git commit -qm "APK build ${{ github.run_number }}" && git push -f origin apk

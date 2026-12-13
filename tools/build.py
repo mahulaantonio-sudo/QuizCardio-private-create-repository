@@ -1,0 +1,32 @@
+# -*- coding: utf-8 -*-
+"""Gera app/src/main/assets/index.html a partir de src/ + banco de questões.
+Uso: python3 tools/build.py"""
+import json, os, re, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+ns = {}; exec(open(os.path.join(ROOT, 'tools/bank_texto.py'), encoding='utf-8').read(), ns)
+import bank_imagens
+VERSION = open(os.path.join(ROOT, 'VERSION')).read().strip()
+THEMES = {1: "Fisiologia do exercício e coração de atleta", 2: "Morte súbita no desporto", 3: "Rastreio pré-participação",
+  4: "ECG do atleta (IC25)", 5: "Extrassístoles e arritmias ventriculares", 6: "Miocardiopatias",
+  7: "Canalopatias e pré-excitação", 8: "Miocardite, pericardite e regresso ao desporto", 9: "Doença coronária e anomalias coronárias",
+  10: "Valvulopatias, aortopatias e congénitas", 11: "FA, hipertensão, CDI e doping", 12: "Emergência cardíaca no desporto"}
+qs = ns['B'] + bank_imagens.build()
+seen = set(); out = []
+for i, q in enumerate(qs):
+    assert len(q['o']) == 4 and len(set(q['o'])) == 4, q['q']
+    assert q['t'] in THEMES
+    key = (q['q'], q.get('img'))
+    assert key not in seen, q['q']; seen.add(key)
+    d = dict(id=i, t=q['t'], ref=q['ref'], q=q['q'], o=q['o'], e=q['e'], l=q.get('lvl', 1))
+    if q.get('img'): d['img'] = q['img']
+    out.append(d)
+bank = dict(version=VERSION, themes=THEMES, questions=out)
+tpl = open(os.path.join(ROOT, 'src/index.tpl.html'), encoding='utf-8').read()
+for name in ('style.css', 'engine.js', 'lessons.js', 'app.js'):
+    tpl = tpl.replace('/*@' + name + '@*/', open(os.path.join(ROOT, 'src', name), encoding='utf-8').read())
+tpl = tpl.replace('@BANK@', json.dumps(bank, ensure_ascii=False).replace('</', '<\\/')).replace('@VERSION@', VERSION)
+open(os.path.join(ROOT, 'app/src/main/assets/index.html'), 'w', encoding='utf-8').write(tpl)
+from collections import Counter
+c = Counter(q['t'] for q in out); im = sum(1 for q in out if 'img' in q)
+print(f"v{VERSION}: {len(out)} questões ({im} com imagem)"); print(dict(sorted(c.items())))

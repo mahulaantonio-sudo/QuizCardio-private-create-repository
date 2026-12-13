@@ -36,8 +36,8 @@ public class ReminderReceiver extends BroadcastReceiver {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, CHANNEL) : new Notification.Builder(c);
         b.setSmallIcon(R.drawable.ic_heart)
-         .setContentTitle("Quiz de Cardiologia")
-         .setContentText("Hora das 20 questões de hoje.")
+         .setContentTitle("CardioSport ❤️")
+         .setContentText("O Batimento está à tua espera: 20 questões de cardiologia desportiva.")
          .setContentIntent(open)
          .setAutoCancel(true);
         nm.notify(1, b.build());
