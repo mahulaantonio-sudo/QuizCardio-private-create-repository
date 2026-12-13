@@ -21,6 +21,14 @@ Cada envio (push) para a branch `main` compila o APK automaticamente no GitHub A
 
 Instalar por cima da versão anterior mantém o progresso guardado.
 
+## iPhone / iPad
+Os iPhones não instalam APK. A app está disponível como app web instalável:
+1. No iPhone, abra no **Safari**: https://mahulaantonio-sudo.github.io/QuizCardio-private-create-repository/
+2. Toque em **Partilhar** (quadrado com seta) e depois em **Adicionar ao ecrã principal**.
+3. Abra-a pelo ícone do Batimento. Funciona em ecrã inteiro e sem internet, e o progresso fica guardado no iPhone.
+
+Cada atualização na `main` atualiza também esta versão.
+
 ## Estrutura do projeto
 ```
 src/                  código da app (editar aqui)

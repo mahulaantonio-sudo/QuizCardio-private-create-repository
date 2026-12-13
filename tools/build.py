@@ -30,3 +30,14 @@ open(os.path.join(ROOT, 'app/src/main/assets/index.html'), 'w', encoding='utf-8'
 from collections import Counter
 c = Counter(q['t'] for q in out); im = sum(1 for q in out if 'img' in q)
 print(f"v{VERSION}: {len(out)} questões ({im} com imagem)"); print(dict(sorted(c.items())))
+
+# ---- versão web/iPhone (PWA) em build/web ----
+import shutil
+W = os.path.join(ROOT, 'build/web'); shutil.rmtree(W, ignore_errors=True); os.makedirs(W)
+A = os.path.join(ROOT, 'app/src/main/assets')
+for f in ('index.html', 'harrison.html'): shutil.copy(os.path.join(A, f), W)
+for f in os.listdir(os.path.join(ROOT, 'pwa')):
+    src = open(os.path.join(ROOT, 'pwa', f), 'rb').read()
+    if f == 'sw.js': src = src.replace(b'@VERSION@', VERSION.encode())
+    open(os.path.join(W, f), 'wb').write(src)
+print('web:', sorted(os.listdir(W)))

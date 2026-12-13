@@ -1,5 +1,9 @@
 # Novidades
 
+## 3.1.1 – dezembro de 2026
+- **Versão para iPhone/iPad** (app web instalável pelo Safari, funciona sem internet), publicada automaticamente no GitHub Pages.
+- Ícone novo com o Batimento.
+
 ## 3.1.0 – dezembro de 2026
 - **+85 questões (total: 361)**, baseadas nos artigos da *Heart Rhythm* vol. 21 (2024):
   - **Consenso HRS 2024 sobre arritmias no atleta** (Lampert et al.): plano de emergência, PCR e CDI, síncope (tilt test não recomendado), EV, SQTL/TVPC/Brugada/QT curto, miocardiopatias, FA (ablação de 1.ª linha), WPW (estudo EF por idade, marcadores de alto risco, vias fasciculoventriculares), bradicardia e pacemaker.
