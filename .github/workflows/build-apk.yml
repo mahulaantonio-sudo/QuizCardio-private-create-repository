@@ -1,7 +1,10 @@
 name: Compilar APK
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,7 +19,21 @@ jobs:
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/*.apk QuizCardio.apk
       - uses: actions/upload-artifact@v4
         with:
           name: QuizCardio-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: QuizCardio.apk
+      - name: Publicar Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.${{ github.run_number }}
+          name: Quiz Cardio 2.0 (build ${{ github.run_number }})
+          body: Abra este link no telemóvel, descarregue QuizCardio.apk e instale-o.
+          files: QuizCardio.apk
+      - name: Guardar APK na branch apk
+        run: |
+          mkdir /tmp/out && cp QuizCardio.apk /tmp/out/
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git checkout --orphan apk && git rm -rf -q . && cp /tmp/out/QuizCardio.apk .
+          git add QuizCardio.apk && git commit -qm "APK build ${{ github.run_number }}" && git push -f origin apk
