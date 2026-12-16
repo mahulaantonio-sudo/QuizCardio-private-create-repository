@@ -353,7 +353,7 @@ Q(T, ESC20, "Um atleta portador de variante patogénica de MCH, mas sem fenótip
   "Sem expressão fenotípica, o risco é muito baixo. Recomenda-se avaliação periódica (ECG, eco ± RMC).", 2)
 Q(T, ESC23, "Que fármaco inibe a miosina cardíaca e está aprovado para MCH obstrutiva sintomática?",
   "Mavacamten", ["Sotalol", "Flecainida", "Ivabradina"],
-  "Os inibidores da miosina reduzem o gradiente e os sintomas. Exigem vigilância da FEVE. Desidratação e vasodilatadores agravam a obstrução.", 2)
+  "Os inibidores da miosina (mavacamten e, desde 2025, aficamten) reduzem o gradiente e os sintomas. Exigem vigilância da FEVE. Desidratação e vasodilatadores agravam a obstrução.", 2)
 Q(T, ESC23, "Os critérios de Pádua (2020) para cardiomiopatia arritmogénica acrescentam aos critérios de 2010:",
   "Caracterização tecidular por RMC e o reconhecimento do envolvimento do VE", ["A exigência de biópsia em todos", "A exclusão do ECG", "Só critérios genéticos"],
   "Surgiram assim as formas dominante direita, biventricular e dominante esquerda.", 3)

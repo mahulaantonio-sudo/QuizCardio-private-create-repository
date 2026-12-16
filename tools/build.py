@@ -5,13 +5,14 @@ import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 ns = {}; exec(open(os.path.join(ROOT, 'tools/bank_texto.py'), encoding='utf-8').read(), ns)
-import bank_imagens, bank_hrs2024, bank_casos, bank_v35
+import bank_imagens, bank_hrs2024, bank_casos, bank_v35, bank_v36
 VERSION = open(os.path.join(ROOT, 'VERSION')).read().strip()
 THEMES = {1: "Fisiologia do exercício e coração de atleta", 2: "Morte súbita no desporto", 3: "Rastreio pré-participação",
   4: "ECG do atleta (IC25)", 5: "Extrassístoles e arritmias ventriculares", 6: "Miocardiopatias",
   7: "Canalopatias e pré-excitação", 8: "Miocardite, pericardite e regresso ao desporto", 9: "Doença coronária e anomalias coronárias",
-  10: "Valvulopatias, aortopatias e congénitas", 11: "FA, hipertensão, CDI e doping", 12: "Emergência cardíaca no desporto", 13: "Eletrofisiologia, dispositivos e ablação"}
-qs = ns["B"] + bank_imagens.build() + bank_hrs2024.B + bank_casos.build() + bank_v35.build()  # novos bancos SEMPRE no fim (ids estáveis)
+  10: "Valvulopatias, aortopatias e congénitas", 11: "FA, hipertensão, CDI e doping", 12: "Emergência cardíaca no desporto", 13: "Eletrofisiologia, dispositivos e ablação",
+  14: "SAV e farmacologia cardiovascular"}
+qs = ns["B"] + bank_imagens.build() + bank_hrs2024.B + bank_casos.build() + bank_v35.build() + bank_v36.build()  # novos bancos SEMPRE no fim (ids estáveis)
 seen = set(); out = []
 for i, q in enumerate(qs):
     assert len(q['o']) == 4 and len(set(q['o'])) == 4, q['q']
@@ -24,7 +25,7 @@ for i, q in enumerate(qs):
     out.append(d)
 bank = dict(version=VERSION, themes=THEMES, questions=out)
 tpl = open(os.path.join(ROOT, 'src/index.tpl.html'), encoding='utf-8').read()
-for name in ('style.css', 'engine.js', 'lessons.js', 'app.js'):
+for name in ('style.css', 'engine.js', 'lessons.js', 'sav.js', 'app.js'):
     tpl = tpl.replace('/*@' + name + '@*/', open(os.path.join(ROOT, 'src', name), encoding='utf-8').read())
 tpl = tpl.replace('@BANK@', json.dumps(bank, ensure_ascii=False).replace('</', '<\\/')).replace('@VERSION@', VERSION)
 open(os.path.join(ROOT, 'app/src/main/assets/index.html'), 'w', encoding='utf-8').write(tpl)

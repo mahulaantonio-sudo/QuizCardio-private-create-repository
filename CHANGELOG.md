@@ -1,5 +1,16 @@
 # Novidades
 
+## 3.6.0 – dezembro de 2026
+- **Nova secção SAV e fármacos** (botão 💉 no ecrã inicial), guia de consulta por fases em 5 separadores:
+  - **PCR**: algoritmo de SAV (ERC 2025 e AHA 2025, com as diferenças entre ambos), desfibrilhação, via aérea, 4 H e 4 T, cuidados pós-reanimação (ERC-ESICM 2025).
+  - **Peri-paragem**: bradicardia, taquicardia (estreita/larga, regular/irregular, FA pré-excitada, torsades) e hipercaliemia.
+  - **Fármacos de urgência**: doses de adulto de antiarrítmicos, vasopressores e inotrópicos, diuréticos, antitrombóticos, trombolíticos e antídotos.
+  - **Combinações por doença**: IC FEVE reduzida e preservada (ESC 2026), IC descompensada, SCA, SCC, FA (AF-CARE e doses de DOAC), HTA, dislipidemia (ESC e ACC/AHA 2026), TEV/TEP, pericardite, MCH, HAP e próteses valvulares.
+  - **Situações especiais**: PCR no desporto, hipotermia, gravidez, afogamento, trauma, pós-cirurgia cardíaca.
+- **Novo tema 14 – SAV e farmacologia cardiovascular**: 56 questões e 3 casos por fases (PCR em FV no balneário, TV com EAM antigo, IC da descompensação à alta). Total: 539 questões.
+- **Revisão sistemática dos 13 temas**: sem erros de conteúdo encontrados; explicações atualizadas (aficamten na MCH, intervenção precoce na EA grave assintomática – ESC/EACTS 2025).
+- **Quiz Harrison revisto e atualizado** (263 questões, +10): IC pela ESC 2026 (FEVE < 50% vs ≥ 50%, terapêutica fundacional, ARM qualquer FEVE, GLP-1 na ICFEp com obesidade), 5.ª Definição Universal de EAM (2026), FA pela ESC 2024 (CHA₂DS₂-VA, cardioversão > 24 h, AF-CARE), TAVI ≥ 70 anos (ESC/EACTS 2025), STEMI e bloqueio de ramo (ESC 2023), hipertensão pulmonar (PAPm > 20 mmHg, ESC/ERS 2022, sotatercept), inibidores da miosina e choque cardiogénico (DanGer Shock).
+
 ## 3.5.1 – dezembro de 2026
 - **Correção do ECG de Mobitz I (Wenckebach)** no Quiz Harrison (questão de imagem e lição animada dos bloqueios AV) e no CardioSport: a onda P não conduzida aparece isolada, no seu lugar regular, e o que falta é o **QRS** (não a onda P). PR 180 → 280 → 340 ms, PP constante.
 

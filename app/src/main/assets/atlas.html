@@ -133,6 +133,42 @@ a{color:var(--blue)}
 .casebox{background:var(--chip);border-left:4px solid var(--acc);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14.5px}
 .casebox p{margin:6px 0 0;color:var(--mut)}
 .casebox p.now{color:var(--ink);font-weight:600}
+/* guia SAV e fármacos */
+.t-navy{background:linear-gradient(135deg,#5c6bc0,#283593)}
+.gtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.gtabs::-webkit-scrollbar{display:none}
+.gtabs button{flex:none;border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:650;white-space:nowrap}
+.gtabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.guide{padding:12px}
+details.gd{border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--card);overflow:hidden}
+details.gd>summary{cursor:pointer;padding:12px 14px;font-weight:800;font-size:15.5px;list-style:none;display:flex;align-items:center;gap:6px}
+details.gd>summary::-webkit-details-marker{display:none}
+details.gd>summary:after{content:"▾";margin-left:auto;color:var(--mut);transition:transform .2s}
+details.gd[open]>summary:after{transform:rotate(180deg)}
+details.gd[open]>summary{border-bottom:1px solid var(--line);background:var(--bg2)}
+.gdb{padding:10px 12px 4px}
+.gdb ul{margin:4px 0 8px;padding-left:20px}.gdb li{margin:3px 0;font-size:14.5px}
+.phase{border-left:4px solid var(--blue);background:var(--bg);border-radius:0 12px 12px 0;padding:8px 10px;margin:0 0 10px}
+.phase.red{border-left-color:var(--acc)}
+.phase .ph{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.phase .pn{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.phase.red .pn{background:var(--acc)}
+.tscroll{overflow-x:auto;margin:4px 0 8px;border:1px solid var(--line);border-radius:12px}
+table.gt{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4}
+table.gt th{background:var(--bg2);text-align:left;padding:7px 8px;font-weight:800;position:sticky;top:0}
+table.gt td{padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+table.gt td:first-child{font-weight:650;min-width:96px}
+.src{font-size:12px;color:var(--mut);margin:4px 0 8px}
+@media (max-width:600px){
+.tscroll{border:0;overflow:visible}
+table.gt,table.gt tbody,table.gt tr,table.gt td{display:block;width:100%}
+table.gt thead{display:none}
+table.gt tr{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card);overflow:hidden}
+table.gt td{border:0;padding:4px 10px}
+table.gt td:first-child{background:var(--bg2);padding:7px 10px;font-weight:800}
+table.gt td:not(:first-child):before{content:attr(data-l);display:block;font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+table.gt td:empty{display:none}
+}
 
 .a3d{position:relative;height:min(58vh,520px);min-height:300px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,var(--card),var(--bg2) 75%);margin:12px 0 10px;touch-action:none}
 .a3d canvas{display:block;width:100%;height:100%}

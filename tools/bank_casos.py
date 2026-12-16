@@ -196,7 +196,7 @@ Q(9, M + " cap. 34", "A doença de Kawasaki com aneurismas coronários em atleta
   "Os aneurismas grandes podem ter trombose e estenose. A estratificação orienta a prescrição do exercício.", 3)
 Q(10, "ESC/EACTS 2025 – Valvulopatias", "Num atleta com estenose aórtica grave assintomática, para que serve a prova de esforço?",
   "Revelar sintomas, queda da PA ou arritmias que indiquem intervenção", ["Treinar o VE", "Medir o gradiente com rigor", "Nenhuma: está contraindicada em todos"],
-  "Uma prova positiva leva a considerar intervenção. Na EA grave sintomática a prova está contraindicada.", 2)
+  "Uma prova positiva leva a intervenção. Mesmo com prova normal, a ESC/EACTS 2025 admite intervenção precoce (IIa) na EA grave de alto gradiente se o risco for baixo. Na EA grave sintomática a prova está contraindicada.", 2)
 Q(10, M + " cap. 24", "Nos doentes com circulação de Fontan, a recomendação atual sobre exercício é:",
   "Exercício regular de intensidade baixa a moderada, individualizado", ["Repouso absoluto", "Desporto de alta intensidade competitivo", "Só exercício isométrico"],
   "O exercício melhora a capacidade funcional e a qualidade de vida.", 2)

@@ -47,11 +47,13 @@ src/                  código da app (editar aqui)
   app.js              lógica: modos, XP, repetição espaçada, ecrãs
   engine.js           ECG do atleta, painéis de EV, ilustrações, mascote
   lessons.js          lições animadas
+  sav.js              guia de consulta SAV e fármacos (v3.6)
   style.css, index.tpl.html
 tools/
   bank_texto.py       questões escritas
   bank_casos.py       casos clínicos por fases e reforço de temas (v3.3)
   bank_v35.py         consenso pediátrico 2026, ERC 2025 e 7 casos (v3.5)
+  bank_v36.py         tema 14: SAV e farmacologia cardiovascular (v3.6)
   bank_hrs2024.py     questões dos artigos Heart Rhythm 2024 (v3.1)
   bank_imagens.py     questões com imagem (geradas a partir das bibliotecas gráficas)
   build.py            junta tudo em app/src/main/assets/index.html

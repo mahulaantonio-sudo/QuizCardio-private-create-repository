@@ -10,11 +10,17 @@ Object.values(CASES).forEach(c => c.steps.sort((a, b) => a.s - b.s));
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const today = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); };
-const ICON = { 1: '🫀', 2: '⚡', 3: '🩺', 4: '📈', 5: '💥', 6: '🧬', 7: '🔌', 8: '🔥', 9: '🌀', 10: '🫁', 11: '💊', 12: '🚑', 13: '🔋' };
+const ICON = { 1: '🫀', 2: '⚡', 3: '🩺', 4: '📈', 5: '💥', 6: '🧬', 7: '🔌', 8: '🔥', 9: '🌀', 10: '🫁', 11: '💊', 12: '🚑', 13: '🔋', 14: '💉' };
 const GUIDE = [
   ['Critérios Internacionais de ECG em atletas (IC25)', 'Drezner, Sharma, Papadakis et al. – BJSM, 2026', 'ECG do atleta, semáforo verde/amarelo/vermelho'],
   ['EAPC/AEPC – Avaliação cardíaca de atletas pediátricos (< 16 anos)', 'Pieles, Cavarretta et al. – Eur Heart J, 2026', 'Rastreio, ECG e eco pediátricos, z-scores'],
   ['ERC – Diretrizes de ressuscitação', 'Resuscitation, 2025', 'SBV, DAE, SAV e cuidados pós-reanimação'],
+  ['AHA – Diretrizes de RCP e cuidados cardiovasculares de emergência', 'Circulation, 2025', 'SAV, bradicardia e taquicardia (tema 14)'],
+  ['ESC – Insuficiência cardíaca', 'Eur Heart J, 2026', 'FEVE < 50% vs ≥ 50%, terapêutica fundacional, ARM qualquer FEVE'],
+  ['5.ª Definição Universal de Enfarte do Miocárdio', 'ESC/ACC/AHA/WHF, 2026', 'Enfarte primário, secundário e de procedimento'],
+  ['ESC – Síndromes coronárias agudas', '2023', 'Antiagregação, reperfusão, prevenção secundária'],
+  ['ESC – Síndromes coronárias crónicas', '2024', 'Antianginosos, colquicina'],
+  ['ACC/AHA – Dislipidemia', '2026', 'Alvos de LDL, PREVENT, Lp(a)'],
   ['HRS – Arritmias no atleta: avaliação, tratamento e regresso ao desporto', 'Lampert et al. – Heart Rhythm, 2024', 'Síncope, EV, canalopatias, FA, WPW, CDI e pacemaker'],
   ['Heart Rhythm vol. 21 (2024) – artigos originais', 'Micra AV, Aveir DR, LEADR, PFA, FV idiopática, mapas de voltagem', 'Tema 13: eletrofisiologia e dispositivos'],
   ['AHA/ACC – Desporto competitivo em atletas com doença CV', 'Kim, Baggish, Levine et al. – JACC/Circulation, 2025', 'Elegibilidade e decisão partilhada'],
@@ -31,6 +37,7 @@ const GUIDE = [
   ['Manual de Cardiologia Desportiva do COI', 'Wilson, Drezner, Sharma (eds.)', 'Base de todos os temas'],
 ];
 const CHANGELOG = [
+  ['3.6.0', 'Nova secção SAV e fármacos: algoritmos ERC/AHA 2025 por fases, doses de urgência e combinações das diretrizes por doença. Novo tema 14 com 56 questões e 3 casos. Revisão de todos os temas e do Quiz Harrison com as diretrizes ESC 2024–2026 (IC 2026, 5.ª Definição de EAM, valvulopatias 2025).'],
   ['3.5.1', 'Correção do traçado de BAV de 2.º grau Mobitz I: a onda P bloqueada passa a estar bem visível e o que falta é o QRS (não a P).'],
   ['3.5.0', 'Novo consenso EAPC/AEPC 2026 sobre atletas pediátricos e diretrizes ERC 2025 de ressuscitação. +54 questões (total: 471), incluindo 7 novos casos clínicos por fases. ECG de 12 derivações, novos traçados (FV, TV, pericardite, enfarte) e ilustrações (válvula bicúspide, derrame). Toque numa imagem para a ampliar. Nova lição: o ECG do atleta jovem.'],
   ['3.4.0', 'Novo Atlas 3D do coração (anatomia real, BodyParts3D) com quiz de localização por casos clínicos.'],
@@ -117,24 +124,27 @@ function home() {
     <button class="tile t-blue" data-m="ecg"><span class="ic">📈</span><b>Desafio ECG</b><small>15 traçados e imagens</small></button>
     <button class="tile t-purple" data-m="exam"><span class="ic">🎓</span><b>Exame simulado</b><small>40 questões · 50 min</small></button>
     <button class="tile big t-pink" data-m="cases"><span class="ic">🩺</span><b>Casos clínicos</b><small>${Object.keys(CASES).length} casos por fases · decisões passo a passo</small></button>
-    <button class="tile t-green" data-m="themes"><span class="ic">🗂️</span><b>Por tema</b><small>13 temas</small></button>
+    <button class="tile big t-navy" data-m="sav"><span class="ic">💉</span><b>SAV e fármacos</b><small>algoritmos ERC/AHA 2025 · doses de urgência · combinações das diretrizes por doença</small></button>
+    <button class="tile t-green" data-m="themes"><span class="ic">🗂️</span><b>Por tema</b><small>${Object.keys(THEMES).length} temas</small></button>
     <button class="tile t-orange" data-m="review"><span class="ic">🔁</span><b>Rever erros</b><small>${QS.filter(q => S.box[q.id] && S.box[q.id].b === 0).length} por rever</small></button>
     <button class="tile t-teal" data-m="lessons"><span class="ic">🎬</span><b>Lições animadas</b><small>${LESSONS.list.length} vídeos com legendas</small></button>
     <button class="tile big t-blue" data-m="atlas"><span class="ic">🫀</span><b>Atlas 3D do coração</b><small>anatomia real · câmaras, válvulas e coronárias · quiz de localização</small></button>
     <button class="tile t-grey" data-m="harrison"><span class="ic">📚</span><b>Quiz Harrison</b><small>cardiologia geral (v2)</small></button>
   </div>
-  <p class="small" style="text-align:center;margin-top:16px">${QS.length} questões · v${VERSION} · atualizado com IC25, HRS 2024, AHA/ACC 2025, EAPC/AEPC 2026 e ERC 2025</p>`;
+  <p class="small" style="text-align:center;margin-top:16px">${QS.length} questões · v${VERSION} · atualizado com IC25, HRS 2024, AHA/ACC 2025, EAPC/AEPC 2026, ERC/AHA 2025 e ESC 2026</p>`;
   requestAnimationFrame(() => { const x = app.querySelector('.xp i'); if (x) x.style.width = x.dataset.w + '%'; });
   app.querySelectorAll('.tile').forEach(t => t.onclick = () => {
     const m = t.dataset.m;
     if (m === 'themes') return themesView();
     if (m === 'cases') return casesView();
+    if (m === 'sav') return savView();
     if (m === 'lessons') return nav('lessons');
     if (m === 'harrison') return location.href = 'harrison.html';
     if (m === 'atlas') return location.href = 'atlas.html';
     start(m);
   });
 }
+function savView(tab) { route = 'sav'; drawNav(); SAVG.view(app, tab, () => nav('home'), () => start('theme', 14)); window.scrollTo(0, 0); }
 function themesView() {
   app.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="ghost" id="bk">← Voltar</button><h2 style="margin:0">Escolha um tema</h2></div>` +
     Object.entries(THEMES).map(([t, n]) => { const s = S.th[t] || { n: 0, c: 0 }, tot = FREE.filter(q => q.t == t).length, p = s.n ? Math.round(s.c / s.n * 100) : 0;
