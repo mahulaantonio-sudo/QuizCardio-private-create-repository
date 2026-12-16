@@ -1,5 +1,12 @@
 # Novidades
 
+## 3.3.0 – dezembro de 2026
+- **Novo modo Casos clínicos**: 12 casos por fases (3–4 passos encadeados: diagnóstico → exames → decisão → regresso ao desporto), 9 deles com ECG/imagem. Exemplos: MCH apical, NILVS, miocardite, SQTL na natação, Marfan, PCR em campo, TVPC, WPW, FA no veterano, anomalia coronária e TWI anterior feminina (IC25).
+- +17 questões nos temas com menos conteúdo (miocardite/pericardite, coronárias, valvulopatias, emergência).
+- Total: **417 questões** (96 com imagem).
+- Os passos dos casos não aparecem soltos noutros modos, para não revelarem respostas. Aparecem na revisão de erros com o contexto do caso.
+- Correção: barra de navegação inferior depois do ecrã de resultado.
+
 ## 3.2.0 – dezembro de 2026
 - **Versão para PC**: instalador e versão portátil para Windows, .dmg para Mac (Intel e Apple Silicon) e AppImage para Linux. Funciona sem internet e guarda o progresso no computador.
 

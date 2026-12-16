@@ -1,6 +1,6 @@
 # Diretrizes seguidas e plano de atualização
 
-## Em vigor na versão 3.1.0
+## Em vigor na versão 3.3.0
 | Documento | Ano | Usado em |
 |---|---|---|
 | Critérios Internacionais de ECG em atletas (IC25), Drezner et al., BJSM | 2025 (publ. 2026) | Tema 4 e questões de ECG |
@@ -27,9 +27,9 @@
 |---|---|
 | 3.0 | 276 questões, 6 lições, gamificação |
 | 3.1 | ✔ +85 questões HRS 2024 / Heart Rhythm 2024, tema 13, lição WPW (361 no total) |
-| 3.2 | +250 questões (casos clínicos encadeados, mais ECG de 12 derivações) |
-| 3.3 | +250 questões (eco/RMC, prova de esforço, PECR, atletas paralímpicos e femininos) |
-| 3.4 | +250 questões até > 1000, modo duelo e novas lições |
+| 3.2 | ✔ Versões PC (Windows/Mac/Linux) e iPhone (app web) |
+| 3.3 | ✔ 12 casos clínicos por fases + reforço dos temas 8–12 (417 questões) |
+| seguintes | Atualização semanal automática: +questões e casos, ECG de 12 derivações, correções e novas diretrizes até > 1000 |
 | Sempre | Revisão das questões afetadas sempre que sair uma diretriz nova (ESC em agosto/setembro, AHA/ACC em novembro) |
 
 Cada atualização sobe `VERSION`, regista as mudanças em `CHANGELOG.md` e gera uma Release com o APK.

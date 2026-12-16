@@ -1,10 +1,10 @@
 # CardioSport – Quiz de Cardiologia Desportiva (Android)
 
-Versão 3.2.0. App de estudo de cardiologia desportiva, atualizada segundo as diretrizes internacionais em vigor (dezembro de 2026). Funciona sem internet.
+Versão 3.3.0. App de estudo de cardiologia desportiva, atualizada segundo as diretrizes internacionais em vigor (dezembro de 2026). Funciona sem internet.
 
 ## O que tem
-- **361 questões em 13 temas**: 276 escritas e 85 com imagem (traçados de ECG do atleta, painéis de extrassístoles em 4 derivações, esquemas de eco, RMC, angio-TC e DAE).
-- **Modos**: treino diário (20 questões com repetição espaçada), desafio ECG, exame simulado (40 questões em 50 min), por tema e revisão de erros.
+- **417 questões em 13 temas** (96 com imagem), incluindo **12 casos clínicos por fases** (traçados de ECG do atleta, painéis de extrassístoles em 4 derivações, esquemas de eco, RMC, angio-TC e DAE).
+- **Modos**: casos clínicos, treino diário (20 questões com repetição espaçada), desafio ECG, exame simulado (40 questões em 50 min), por tema e revisão de erros.
 - **7 lições animadas com legendas**: coração de atleta vs MCH, semáforo IC25, origem das EV, PCR em campo, TVPC na prova de esforço, regresso ao desporto após miocardite e WPW no atleta.
 - **Gamificação**: mascote animada (o Batimento), XP, níveis, sequência de dias, medalhas, confettis e sons.
 - **Progresso**: acerto por tema, gráfico dos últimos 14 dias e histórico de notas.
@@ -49,6 +49,7 @@ src/                  código da app (editar aqui)
   style.css, index.tpl.html
 tools/
   bank_texto.py       questões escritas
+  bank_casos.py       casos clínicos por fases e reforço de temas (v3.3)
   bank_hrs2024.py     questões dos artigos Heart Rhythm 2024 (v3.1)
   bank_imagens.py     questões com imagem (geradas a partir das bibliotecas gráficas)
   build.py            junta tudo em app/src/main/assets/index.html

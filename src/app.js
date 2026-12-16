@@ -4,6 +4,9 @@
 const BANK = JSON.parse(document.getElementById('bank').textContent);
 const QS = BANK.questions, THEMES = BANK.themes, VERSION = BANK.version;
 const byId = Object.fromEntries(QS.map(q => [q.id, q]));
+const FREE = QS.filter(q => !q.c);                       // questões avulsas (os passos de casos só aparecem nos casos e na revisão)
+const CASES = {}; QS.filter(q => q.c).forEach(q => { (CASES[q.c] = CASES[q.c] || { id: q.c, t: q.t, title: q.cs, steps: [] }).steps.push(q); });
+Object.values(CASES).forEach(c => c.steps.sort((a, b) => a.s - b.s));
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const today = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); };
@@ -26,6 +29,7 @@ const GUIDE = [
   ['Manual de Cardiologia Desportiva do COI', 'Wilson, Drezner, Sharma (eds.)', 'Base de todos os temas'],
 ];
 const CHANGELOG = [
+  ['3.3.0', 'Novo modo Casos clínicos: 12 casos por fases (3–4 passos encadeados, com ECG e imagens). +17 questões nos temas de miocardite/pericardite, coronárias, valvulopatias e emergência. Total: 417 questões. Correções na navegação.'],
   ['3.2.0', 'Versão para PC: Windows (instalador ou portátil), Mac (.dmg) e Linux (.AppImage), na página Releases do GitHub.'],
   ['3.1.1', 'Versão para iPhone/iPad: abrir no Safari e adicionar ao ecrã principal. Funciona sem internet.'],
   ['3.1.0', 'Consenso HRS 2024 sobre arritmias no atleta e 18 artigos da Heart Rhythm 2024: +85 questões, novo tema 13 (eletrofisiologia, dispositivos e ablação) e nova lição animada sobre WPW no atleta.'],
@@ -79,12 +83,12 @@ function pick(pool, n) {
 /* ---------- navegação ---------- */
 let route = 'home';
 function nav(r) { route = r; window.scrollTo(0, 0); render(); }
-function render() {
-  $('#nav').style.display = ['quiz'].includes(route) ? 'none' : 'flex';
+function render() { drawNav(); ({ home, lessons: lessonsView, progress, more })[route]?.(); }
+function drawNav() {
+  $('#nav').style.display = route === 'quiz' ? 'none' : 'flex';
   $('#nav').innerHTML = [['home', '🏠', 'Início'], ['lessons', '🎬', 'Lições'], ['progress', '📊', 'Progresso'], ['more', '⚙️', 'Mais']]
     .map(([r, i, l]) => `<button class="${route === r ? 'on' : ''}" data-r="${r}"><span class="i">${i}</span>${l}</button>`).join('');
   $('#nav').querySelectorAll('button').forEach(b => b.onclick = () => nav(b.dataset.r));
-  ({ home, lessons: lessonsView, progress, more })[route]?.();
 }
 /* ---------- início ---------- */
 function greet() {
@@ -107,6 +111,7 @@ function home() {
     <button class="tile big t-red" data-m="daily"><span class="ic">🏃</span><b>Treino diário</b><small>20 questões · repetição espaçada</small></button>
     <button class="tile t-blue" data-m="ecg"><span class="ic">📈</span><b>Desafio ECG</b><small>15 traçados e imagens</small></button>
     <button class="tile t-purple" data-m="exam"><span class="ic">🎓</span><b>Exame simulado</b><small>40 questões · 50 min</small></button>
+    <button class="tile big t-pink" data-m="cases"><span class="ic">🩺</span><b>Casos clínicos</b><small>${Object.keys(CASES).length} casos por fases · decisões passo a passo</small></button>
     <button class="tile t-green" data-m="themes"><span class="ic">🗂️</span><b>Por tema</b><small>13 temas</small></button>
     <button class="tile t-orange" data-m="review"><span class="ic">🔁</span><b>Rever erros</b><small>${QS.filter(q => S.box[q.id] && S.box[q.id].b === 0).length} por rever</small></button>
     <button class="tile t-teal" data-m="lessons"><span class="ic">🎬</span><b>Lições animadas</b><small>${LESSONS.list.length} vídeos com legendas</small></button>
@@ -117,6 +122,7 @@ function home() {
   app.querySelectorAll('.tile').forEach(t => t.onclick = () => {
     const m = t.dataset.m;
     if (m === 'themes') return themesView();
+    if (m === 'cases') return casesView();
     if (m === 'lessons') return nav('lessons');
     if (m === 'harrison') return location.href = 'harrison.html';
     start(m);
@@ -124,7 +130,7 @@ function home() {
 }
 function themesView() {
   app.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="ghost" id="bk">← Voltar</button><h2 style="margin:0">Escolha um tema</h2></div>` +
-    Object.entries(THEMES).map(([t, n]) => { const s = S.th[t] || { n: 0, c: 0 }, tot = QS.filter(q => q.t == t).length, p = s.n ? Math.round(s.c / s.n * 100) : 0;
+    Object.entries(THEMES).map(([t, n]) => { const s = S.th[t] || { n: 0, c: 0 }, tot = FREE.filter(q => q.t == t).length, p = s.n ? Math.round(s.c / s.n * 100) : 0;
       return `<button class="card" data-t="${t}" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px"><span style="font-size:28px">${ICON[t]}</span><span style="flex:1"><b>${n}</b><div class="small">${tot} questões · ${s.n ? p + '% acerto' : 'por começar'}</div><div class="bar" style="margin-top:6px"><i style="width:${p}%;background:${p >= 70 ? 'var(--ok)' : p >= 50 ? 'var(--yel)' : 'var(--acc)'}"></i></div></span></button>`; }).join('');
   $('#bk').onclick = () => nav('home');
   app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => start('theme', +b.dataset.t));
@@ -132,13 +138,14 @@ function themesView() {
 /* ---------- sessão de quiz ---------- */
 let Z = null;
 function start(mode, t) {
-  let pool = QS, n = 20, title = 'Treino diário';
-  if (mode === 'ecg') { pool = QS.filter(q => q.img); n = 15; title = 'Desafio ECG'; }
-  if (mode === 'theme') { pool = QS.filter(q => q.t === t); n = Math.min(15, pool.length); title = THEMES[t]; }
+  let pool = FREE, n = 20, title = 'Treino diário';
+  if (mode === 'ecg') { pool = FREE.filter(q => q.img); n = 15; title = 'Desafio ECG'; }
+  if (mode === 'theme') { pool = FREE.filter(q => q.t === t); n = Math.min(15, pool.length); title = THEMES[t]; }
   if (mode === 'exam') { n = 40; title = 'Exame simulado'; }
   if (mode === 'review') { pool = QS.filter(q => S.box[q.id] && S.box[q.id].b <= 1); n = Math.min(20, pool.length); title = 'Rever erros';
     if (!n) { app.innerHTML = `<div class="card" style="text-align:center">${GFX.mascot('happy', 120)}<h2>Sem erros para rever!</h2><p class="sub">Responde a mais questões e volta aqui.</p><button class="pri" onclick="nav('home')">Voltar</button></div>`; return; } }
-  const list = mode === 'exam' ? shuffle(pool).slice(0, n) : pick(pool, n);
+  if (mode === 'case') { const c = CASES[t]; pool = c.steps; n = pool.length; title = '🩺 ' + c.title; }
+  const list = mode === 'case' ? pool.slice() : mode === 'exam' ? shuffle(pool).slice(0, n) : pick(pool, n);
   Z = { mode, title, list, i: 0, ok: 0, combo: 0, xp: 0, ans: [], t0: Date.now(), limit: mode === 'exam' ? 50 * 60 : 0 };
   route = 'quiz'; render(); question();
 }
@@ -148,11 +155,22 @@ function question() {
   app.innerHTML = `<div class="qtop"><button class="ghost" id="quit" aria-label="Sair">✕</button><div class="prog"><i style="width:${Z.i / Z.list.length * 100}%"></i></div>
     <span class="hearts">${exam ? '<span class="timer" id="tm"></span>' : (Z.combo >= 2 ? '🔥×' + Z.combo : (Z.i + 1) + '/' + Z.list.length)}</span></div>
   <div class="card qcard"><div class="row"><span class="chip">${ICON[q.t]} ${THEMES[q.t]}</span><span class="chip">${'●'.repeat(q.l)}${'○'.repeat(3 - q.l)}</span></div>
-  <div class="qtext">${q.q}</div>${q.img ? `<div class="media">${GFX.render(q.img)}</div>` : ''}
+  ${q.c ? caseBox(q) : ''}<div class="qtext">${q.q}</div>${q.img ? `<div class="media">${GFX.render(q.img)}</div>` : ''}
   <div id="opts">${order.map((k, j) => `<button class="opt" data-k="${k}"><span class="k">${'ABCD'[j]}</span><span>${q.o[k]}</span></button>`).join('')}</div><div id="fb"></div></div>`;
   $('#quit').onclick = () => { if (confirm('Sair desta sessão? O progresso das respostas já dadas fica guardado.')) { Z = null; nav('home'); } };
   app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.k, b));
   if (exam) tickTimer();
+}
+function caseBox(q) {
+  const prev = CASES[q.c].steps.filter(x => x.s <= q.s);
+  return `<div class="casebox"><b>🩺 ${q.cs}</b><span class="small"> · passo ${q.s + 1} de ${CASES[q.c].steps.length}</span>${prev.map((x, i) => `<p class="${i === prev.length - 1 ? 'now' : ''}">${x.st}</p>`).join('')}</div>`;
+}
+function casesView() {
+  app.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="ghost" id="bk">← Voltar</button><h2 style="margin:0">Casos clínicos</h2></div><p class="sub" style="margin-bottom:10px">Cada caso avança por fases: diagnóstico, exames, decisão e regresso ao desporto.</p>` +
+    Object.values(CASES).map(c => { const done = c.steps.filter(q => S.box[q.id] && S.box[q.id].b > 0).length;
+      return `<button class="card" data-c="${c.id}" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px"><span style="font-size:28px">${ICON[c.t]}</span><span style="flex:1"><b>${c.title}</b><div class="small">${THEMES[c.t]} · ${c.steps.length} passos ${done === c.steps.length ? '· ✔ resolvido' : ''}</div></span>▶</button>`; }).join('');
+  $('#bk').onclick = () => nav('home');
+  app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => start('case', b.dataset.c));
 }
 function tickTimer() {
   const el = $('#tm'); if (!el || !Z) return;
@@ -212,13 +230,14 @@ function finish() {
     <div class="stars">${[0, 1, 2].map(i => `<span>⭐</span>`).join('')}</div><div class="chip">+${Z.xp} XP</div>
     ${newB.length ? `<h2 style="margin-top:14px">Nova medalha!</h2>${newB.map(b => `<span class="badge">${b[1]} ${b[2]}</span>`).join('')}` : ''}
     <div class="row" style="justify-content:center;margin-top:16px"><button onclick="nav('home')">Início</button><button class="pri" id="again">Nova sessão</button></div></div>
-    ${wrong.length ? `<div class="card"><h2>Para rever (${wrong.length})</h2>${wrong.map(q => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${q.q}</b>${q.img ? `<div class="media">${GFX.render(q.img)}</div>` : ''}<div style="color:var(--ok);font-weight:700;margin-top:4px">✔ ${q.o[0]}</div><div class="small">${q.e}</div></div>`).join('')}</div>` : ''}`;
-  const mode = Z.mode, th = Z.list[0].t; $('#again').onclick = () => start(mode, th);
+    ${wrong.length ? `<div class="card"><h2>Para rever (${wrong.length})</h2>${wrong.map(q => `<div style="padding:10px 0;border-bottom:1px solid var(--line)">${q.c ? `<div class="small">🩺 ${q.cs}: ${q.st}</div>` : ''}<b>${q.q}</b>${q.img ? `<div class="media">${GFX.render(q.img)}</div>` : ''}<div style="color:var(--ok);font-weight:700;margin-top:4px">✔ ${q.o[0]}</div><div class="small">${q.e}</div></div>`).join('')}</div>` : ''}`;
+  const mode = Z.mode, th = mode === 'case' ? Z.list[0].c : Z.list[0].t;
+  $('#again').textContent = mode === 'case' ? 'Outro caso' : 'Nova sessão';
+  $('#again').onclick = () => mode === 'case' ? casesView() : start(mode, th);
   app.querySelectorAll('.stars span').forEach((s, i) => setTimeout(() => { if (i < stars) s.classList.add('on'); }, 300 + i * 350));
   if (score >= 7) setTimeout(() => GFX.confetti($('#cf'), 70), 400);
-  tone(score >= 5); render_nav_only();
+  tone(score >= 5); drawNav();
 }
-function render_nav_only() { const r = route; route = 'x'; $('#nav').innerHTML = ''; route = r; $('#nav').innerHTML = [['home', '🏠', 'Início'], ['lessons', '🎬', 'Lições'], ['progress', '📊', 'Progresso'], ['more', '⚙️', 'Mais']].map(([r, i, l]) => `<button data-r="${r}"><span class="i">${i}</span>${l}</button>`).join(''); $('#nav').querySelectorAll('button').forEach(b => b.onclick = () => nav(b.dataset.r)); }
 /* ---------- lições ---------- */
 function markLesson(id) { if (!S.lessons.includes(id)) { S.lessons.push(id); S.xp += 15; save(); } }
 function lessonsView(sel) {
