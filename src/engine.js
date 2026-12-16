@@ -14,6 +14,7 @@ const DEF = { p: 1, pA: .15, pD: 100, pr: 160, w: 90, m: 'n', r: 1.1, s: .25, q:
 function beat(t, o) {
   const b = Object.assign({}, DEF, o), W = b.w; let v = 0;
   if (b.p) { const pc = -b.pr + b.pD / 2; v += G(t, pc, b.pD / 5, b.pInv ? -b.pA : b.pA); }
+  if (b.prd && b.p) v -= b.prd * sm(t, -b.pr + b.pD * .75, -b.pr + b.pD + 6) * (1 - sm(t, -10, 2));   // depressão do PR (pericardite)
   if (b.delta) v += b.delta * sm(t, -b.delta * 120 - 40, .2 * W) * (1 - sm(t, .3 * W, .5 * W));
   switch (b.m) {
     case 'n': v += G(t, .15 * W, .06 * W, -b.q) + G(t, .42 * W, .1 * W, b.r) + G(t, .72 * W, .09 * W, -b.s); break;
@@ -71,6 +72,10 @@ const S = {
     a[1] = { t: a[0].t + 580, o: pv }; a[3] = { t: a[2].t + 580, o: pv }; return { lead: 'DII', beats: a }; },
   pvcsc: () => { const a = reg(1000, D, { r: 1.3 }); a[3] = { t: a[2].t + 300, o: { p: 0, m: 'pvcP', w: 140, r: 1.5, tA: -.45, tS: 55, qt: 420 } }; return { lead: 'DII', beats: a }; },
   bidir: () => { const a = []; let i = 0; for (let t = 300; t < D - 250; t += 400) a.push({ t, o: { p: 0, m: i++ % 2 ? 'pvcN' : 'pvcP', w: 130, r: 1.3, tA: i % 2 ? -.35 : .35, tS: 40, qt: 300 } }); return { lead: 'DII', beats: a, tag: 'Prova de esforço – FC ≈ 150 bpm' }; },
+  vt: () => ({ lead: 'DII', beats: reg(330, D, { p: 0, m: 'pvcP', w: 160, r: 1.5, tA: -.5, tS: 40, qt: 290 }, 200), tag: 'TV monomórfica ≈ 180 bpm' }),
+  vf: () => ({ lead: 'DII', beats: [], base: x => .42 * Math.sin(x / 31) * (.6 + .4 * Math.sin(x / 410)) + .25 * Math.sin(x / 19 + 1.3) + .12 * Math.sin(x / 11 + .4) }),
+  peri: () => ({ lead: 'DII', beats: reg(700, D, { r: 1.2, st: .2, prd: .09, tA: .38, tS: 48, qt: 360 }) }),
+  stemi: () => ({ lead: 'DIII', beats: reg(900, D, { r: .7, q: .25, st: .38, tA: .5, tS: 50 }) }),
   wpwloss: () => { const a = []; let i = 0; for (let t = 300; t < D - 200; t += 500) { const pre = i++ < 6; a.push({ t, o: pre ? { pr: 95, w: 130, delta: .45, r: 1.1, tA: -.1, qt: 320, tS: 35 } : { pr: 140, r: 1.2, qt: 320, tS: 35 } }); } return { lead: 'DII', beats: a, tag: 'Prova de esforço – FC ≈ 120 bpm', mark: 3220 }; },
 };
 
@@ -195,6 +200,18 @@ const ILL = {
     <path d="M70 150 Q55 165 70 175 Q90 178 92 162" fill="#bbdefb" stroke="#1565c0" stroke-width="2"><animate attributeName="d" dur="1.2s" repeatCount="indefinite" values="M70 150 Q55 165 70 175 Q90 178 92 162;M70 150 Q45 172 66 184 Q92 186 92 162;M70 150 Q55 165 70 175 Q90 178 92 162"/></path>
     <text x="96" y="110" font-size="11" fill="#1565c0" font-family="sans-serif" font-weight="700">VD</text><text x="196" y="116" font-size="11" fill="#c62828" font-family="sans-serif" font-weight="700">VE</text>
     <text x="20" y="40" font-size="9" fill="#1565c0" font-family="sans-serif">discinesia/aneurisma regional</text>`, 'RMC cine – 4 câmaras (esquema)'),
+  // Eco eixo curto – válvula aórtica bicúspide (abertura em "boca de peixe")
+  bav: () => frame(`<circle cx="160" cy="100" r="62" fill="#ffccbc" stroke="#bf360c" stroke-width="2"/>
+    <path d="M110 70 Q160 100 210 130" stroke="#6d4c41" stroke-width="3" fill="none"/>
+    <ellipse cx="160" cy="100" rx="44" ry="12" transform="rotate(31 160 100)" fill="#2a2d33"><animate attributeName="ry" dur="1.2s" repeatCount="indefinite" values="2;13;2"/></ellipse>
+    <path d="M118 98 Q124 110 136 114" stroke="#8d6e63" stroke-width="2" fill="none" stroke-dasharray="3 2"/><text x="96" y="128" font-size="9" fill="#8d6e63" font-family="sans-serif">rafe</text>
+    <text x="232" y="60" font-size="9" fill="#bf360c" font-family="sans-serif" font-weight="700">2 folhetos</text><text x="232" y="72" font-size="9" fill="#bf360c" font-family="sans-serif">abertura elíptica</text>`, 'Eco – eixo curto da válvula aórtica'),
+  // Eco subcostal – derrame pericárdico
+  effusion: () => frame(`<ellipse cx="160" cy="100" rx="112" ry="72" fill="#1b1d22"/>
+    <ellipse cx="160" cy="100" rx="88" ry="54" fill="url(#myo)"><animate attributeName="rx" dur="1.1s" repeatCount="indefinite" values="88;82;88"/></ellipse>
+    <ellipse cx="160" cy="100" rx="62" ry="34" fill="${BLOOD}"/><text x="146" y="104" font-size="10" fill="#8d6e63" font-family="sans-serif">VE</text>
+    <path d="M60 40 Q160 6 262 40" stroke="#cfd3dc" stroke-width="2" fill="none"/><text x="118" y="22" font-size="9" fill="#cfd3dc" font-family="sans-serif" font-weight="700">pericárdio</text>
+    <text x="236" y="170" font-size="9" fill="#cfd3dc" font-family="sans-serif">derrame (anecoico)</text>`, 'Eco – derrame pericárdico circunferencial', 1),
   // Posição das pás do DAE
   aed: () => frame(`<path d="M110 30 Q160 10 210 30 L230 70 L230 175 L90 175 L90 70 Z" fill="#ffe0b2" stroke="#8d6e63" stroke-width="2"/>
     <circle cx="160" cy="20" r="0" fill="none"/>
@@ -204,12 +221,42 @@ const ILL = {
     <text x="20" y="66" font-size="9" fill="#5d4037" font-family="sans-serif">pá 1</text><text x="244" y="134" font-size="9" fill="#5d4037" font-family="sans-serif">pá 2</text>`, 'Colocação das pás do DAE'),
 };
 
+/* ---------- ECG de 12 derivações (4 colunas × 3 linhas, 2,5 s por coluna) ---------- */
+const N12 = { DI: { r: .8, s: .1, tA: .22 }, DII: { r: 1.3, tA: .3 }, DIII: { r: .6, s: .15, tA: .1 }, aVR: { r: -.95, q: 0, s: 0, tA: -.25, pA: -.12 },
+  aVL: { r: .45, q: .05, tA: .12 }, aVF: { r: .95, tA: .2 }, V1: { m: 'rS', r: .9, tA: .08, pA: .08 }, V2: { m: 'rS', r: 1.4, tA: .42, st: .06 },
+  V3: { r: .9, s: .9, tA: .48, st: .05 }, V4: { r: 1.5, s: .5, tA: .45 }, V5: { r: 1.6, s: .2, tA: .38 }, V6: { r: 1.3, s: .1, tA: .3 } };
+const E12 = {
+  normal: { rr: 1200, tag: 'Atleta de endurance, 22 anos – 50 bpm', l: { V2: { r: 1.9 }, V3: { j: .12, st: .12 }, V4: { j: .15, st: .14, r: 1.8 }, V5: { j: .1, r: 2.0 } } },
+  juv: { rr: 850, tag: 'Futebolista de 13 anos', l: { V1: { tA: -.22 }, V2: { tA: -.3, st: 0 }, V3: { tA: -.2, st: 0 } } },
+  twilat: { rr: 1050, tag: 'Futebolista de 19 anos', l: { DI: { tA: -.25 }, aVL: { tA: -.2 }, V4: { tA: -.22 }, V5: { r: 2.1, tA: -.45, down: .06 }, V6: { r: 1.7, tA: -.4, down: .05 } } },
+  peri: { rr: 700, tag: 'Dor torácica pleurítica – 86 bpm', all: { prd: .05 }, l: { DI: { st: .12 }, DII: { st: .18, prd: .08 }, DIII: { st: .08 }, aVL: { st: .06 }, aVF: { st: .14 },
+    aVR: { down: .12, prd: -.07 }, V1: { prd: 0 }, V2: { st: .16 }, V3: { st: .2 }, V4: { st: .2 }, V5: { st: .18 }, V6: { st: .14 } } },
+  stemi: { rr: 850, tag: 'Atleta masters, 58 anos – dor torácica', l: { DII: { st: .3, tA: .45 }, DIII: { st: .42, q: .25, tA: .5 }, aVF: { st: .36, tA: .48 },
+    DI: { down: .12, tA: -.05 }, aVL: { down: .24, tA: -.15 }, V2: { down: .1, st: 0 } } },
+};
+function ecg12(key) {
+  const P = E12[key], cols = [['DI', 'DII', 'DIII'], ['aVR', 'aVL', 'aVF'], ['V1', 'V2', 'V3'], ['V4', 'V5', 'V6']];
+  const CW = 62.5, RH = 32, W = CW * 4, H = RH * 3 + 6; let out = '';
+  cols.forEach((col, c) => col.forEach((ld, r) => {
+    const o = Object.assign({}, N12[ld], P.all || {}, (P.l || {})[ld] || {});
+    const st = { beats: reg(P.rr, 10000, o, 250) }, x0 = c * CW, y0 = r * RH + 6, mid = y0 + RH * .62;
+    let d = '';
+    for (let t = c * 2500; t <= (c + 1) * 2500; t += 5) d += (d ? 'L' : 'M') + (t / 40).toFixed(2) + ' ' + (mid - value(st, t) * 10).toFixed(2);
+    out += `<path d="${d}" fill="none" stroke="#111" stroke-width=".34" stroke-linejoin="round"/><text x="${x0 + 1.2}" y="${y0 + 4}" font-size="3" font-family="sans-serif" font-weight="700" fill="#333">${ld}</text>`;
+    if (c) out += `<line x1="${x0}" y1="${mid - 4}" x2="${x0}" y2="${mid + 4}" stroke="#111" stroke-width=".3"/>`;
+  }));
+  return `<svg class="ecg ecg12" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="ECG de 12 derivações">${grid(W, H)}`
+    + `<text x="${W / 2}" y="4" font-size="2.8" font-family="sans-serif" fill="#8a1c15" text-anchor="middle">${P.tag}</text>${out}`
+    + `<text x="${W - 1}" y="${H - 1}" text-anchor="end" font-size="2.2" font-family="sans-serif" fill="#777">25 mm/s · 10 mm/mV</text></svg>`;
+}
+
 function render(spec) {
   if (!spec) return '';
   const i = spec.indexOf(':'), type = spec.slice(0, i), key = spec.slice(i + 1);
   if (type === 'ecg' && S[key]) return ecgSVG(key);
   if (type === 'pvc' && PVC[key]) return pvcPanel(key);
   if (type === 'ill' && ILL[key]) return ILL[key]();
+  if (type === 'e12' && E12[key]) return ecg12(key);
   return '';
 }
 
@@ -250,5 +297,5 @@ function confetti(host, n = 40) {
     host.appendChild(s); setTimeout(() => s.remove(), 1700);
   }
 }
-return { render, ecgSVG, pvcPanel, mascot, confetti, S, PVC, ILL, value, beat };
+return { render, ecgSVG, ecg12, E12, pvcPanel, mascot, confetti, S, PVC, ILL, value, beat };
 })();

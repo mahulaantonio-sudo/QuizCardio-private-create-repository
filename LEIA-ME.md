@@ -1,11 +1,11 @@
 # CardioSport – Quiz de Cardiologia Desportiva (Android)
 
-Versão 3.3.0. App de estudo de cardiologia desportiva, atualizada segundo as diretrizes internacionais em vigor (dezembro de 2026). Funciona sem internet.
+Versão 3.5.0. App de estudo de cardiologia desportiva, atualizada segundo as diretrizes internacionais em vigor (dezembro de 2026). Funciona sem internet.
 
 ## O que tem
-- **417 questões em 13 temas** (96 com imagem), incluindo **12 casos clínicos por fases** (traçados de ECG do atleta, painéis de extrassístoles em 4 derivações, esquemas de eco, RMC, angio-TC e DAE).
+- **471 questões em 13 temas** (104 com imagem), incluindo **19 casos clínicos por fases** (ECG de 12 derivações e traçados do atleta, painéis de extrassístoles em 4 derivações, esquemas de eco, RMC, angio-TC e DAE). Toque numa imagem para a ampliar.
 - **Modos**: casos clínicos, treino diário (20 questões com repetição espaçada), desafio ECG, exame simulado (40 questões em 50 min), por tema e revisão de erros.
-- **7 lições animadas com legendas**: coração de atleta vs MCH, semáforo IC25, origem das EV, PCR em campo, TVPC na prova de esforço, regresso ao desporto após miocardite e WPW no atleta.
+- **8 lições animadas com legendas**: coração de atleta vs MCH, semáforo IC25, origem das EV, PCR em campo, TVPC na prova de esforço, regresso ao desporto após miocardite, WPW no atleta e ECG do atleta jovem.
 - **Gamificação**: mascote animada (o Batimento), XP, níveis, sequência de dias, medalhas, confettis e sons.
 - **Progresso**: acerto por tema, gráfico dos últimos 14 dias e histórico de notas.
 - **Atlas 3D do coração** (v3.4): modelo anatómico real (BodyParts3D, © 2008 DBCLS, CC BY-SA 2.1 JP — ver `LICENSE-BodyParts3D.txt`) com quiz de localização por casos clínicos.
@@ -13,7 +13,7 @@ Versão 3.3.0. App de estudo de cardiologia desportiva, atualizada segundo as di
 - Lembrete diário às 21h00.
 
 ## Fontes
-Manual de Cardiologia Desportiva do COI · Consenso HRS 2024 (arritmias no atleta) e artigos da Heart Rhythm 2024 · Zorzi et al. 2023 (EV em atletas, SIC Sport) · Critérios Internacionais de ECG 2025 (IC25) · AHA/ACC 2025 (desporto competitivo) · ESC 2025 (miocardite/pericardite) · EAPC/ACC 2026 (atletas masters) · ESC 2020/2022/2023/2024. A lista completa está na app, em *Mais → Diretrizes e fontes*.
+Manual de Cardiologia Desportiva do COI · Consenso EAPC/AEPC 2026 (atletas pediátricos) · ERC 2025 (ressuscitação) · Consenso HRS 2024 (arritmias no atleta) e artigos da Heart Rhythm 2024 · Zorzi et al. 2023 (EV em atletas, SIC Sport) · Critérios Internacionais de ECG 2025 (IC25) · AHA/ACC 2025 (desporto competitivo) · ESC 2025 (miocardite/pericardite) · EAPC/ACC 2026 (atletas masters) · ESC 2020/2022/2023/2024. A lista completa está na app, em *Mais → Diretrizes e fontes*.
 
 ## Como obter o APK
 Cada envio (push) para a branch `main` compila o APK automaticamente no GitHub Actions (3–5 min):
@@ -51,6 +51,7 @@ src/                  código da app (editar aqui)
 tools/
   bank_texto.py       questões escritas
   bank_casos.py       casos clínicos por fases e reforço de temas (v3.3)
+  bank_v35.py         consenso pediátrico 2026, ERC 2025 e 7 casos (v3.5)
   bank_hrs2024.py     questões dos artigos Heart Rhythm 2024 (v3.1)
   bank_imagens.py     questões com imagem (geradas a partir das bibliotecas gráficas)
   build.py            junta tudo em app/src/main/assets/index.html
@@ -65,6 +66,6 @@ Em `tools/bank_texto.py`:
 ```python
 Q(tema, "Referência", "Pergunta?", "Resposta certa", ["Errada 1", "Errada 2", "Errada 3"], "Explicação.", nivel)
 ```
-A app baralha as opções. Depois de adicionar, suba o número em `VERSION` e registe a alteração em `CHANGELOG.md`.
+A app baralha as opções. **Os bancos novos acrescentam-se sempre no fim da lista em `build.py`**: o id de cada questão é a sua posição e é a chave do progresso guardado. Depois de adicionar, suba o número em `VERSION` e registe a alteração em `CHANGELOG.md`.
 
 Requisito: Android 8.0 ou superior.

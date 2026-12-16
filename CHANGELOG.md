@@ -1,5 +1,14 @@
 # Novidades
 
+## 3.5.0 – dezembro de 2026
+- **Diretrizes novas**: consenso **EAPC/AEPC 2026 sobre avaliação cardíaca de atletas pediátricos** (Pieles, Cavarretta et al., Eur Heart J 2026) e **diretrizes ERC 2025 de ressuscitação**.
+- **+54 questões (total: 471, 104 com imagem)**, incluindo **7 novos casos clínicos por fases** (19 no total): ginasta de 13 anos no rastreio, colapso no treino (ERC 2025), triatleta com pericardite, ciclista masters com enfarte inferior, nadador com válvula bicúspide, remador de 15 anos na zona cinzenta e ciclista com TV monomórfica.
+- **ECG de 12 derivações** (atleta normal, padrão juvenil, TWI lateral, pericardite, enfarte inferior) e novos traçados: FV, TV, pericardite e enfarte. Novas ilustrações: válvula aórtica bicúspide e derrame pericárdico.
+- **Toque numa imagem para a ampliar** (ecrã inteiro com deslocamento, fecha com ✕ ou Esc). Acessível pelo teclado.
+- Nova lição animada: **O ECG do atleta jovem (EAPC/AEPC 2026)** (8 lições no total).
+- Temas reforçados: rastreio (+10), emergência (+14), ECG (+6), miocardite/pericardite, coronárias, valvulopatias, fisiologia e eletrofisiologia.
+- As questões novas são acrescentadas no fim do banco, por isso o progresso guardado mantém-se.
+
 ## 3.4.0 – dezembro de 2026
 - **Novo: Atlas 3D do coração** (botão 🫀 no ecrã inicial), com anatomia real derivada do BodyParts3D (CC BY-SA 2.1 JP):
   - 21 estruturas: 4 câmaras, músculos papilares, válvulas tricúspide, mitral, pulmonar e aórtica (esquemática), tronco comum, DA, Cx, CD e DP, seio coronário, aorta e troncos supra-aórticos, tronco pulmonar, veias pulmonares, VCS e VCI.

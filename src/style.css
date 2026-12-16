@@ -48,6 +48,12 @@ button.ghost{background:transparent;border-color:transparent;color:var(--mut)}
 .qtext{font-size:17px;font-weight:650;margin:8px 0 4px}
 .media{margin:10px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
 .media svg{display:block}
+.media{position:relative;cursor:zoom-in}.media:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.zhint{position:absolute;right:6px;bottom:6px;font-size:11px;background:rgba(0,0,0,.55);color:#fff;border-radius:10px;padding:1px 7px;pointer-events:none}
+.zoom{position:fixed;inset:0;z-index:60;background:rgba(10,6,5,.88);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 0}
+.zbar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;color:#fff}.zbar .small{color:#ddd}.zbar .zx{color:#fff;font-size:22px}
+.zin{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center;background:#fff}
+.zin svg{width:100%;max-width:900px;margin:auto;display:block}.zin.wide svg{width:max(100%,1000px);max-width:none;flex:none}
 .ecg .trace,.ecg path{stroke-dasharray:4000;stroke-dashoffset:4000;animation:draw 2.4s ease-out forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin:8px 0;padding:13px 14px;line-height:1.35;border-width:2px;border-bottom-width:4px;font-weight:550}

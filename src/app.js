@@ -13,6 +13,8 @@ const today = () => { const d = new Date(); return Math.floor((d - d.getTimezone
 const ICON = { 1: '🫀', 2: '⚡', 3: '🩺', 4: '📈', 5: '💥', 6: '🧬', 7: '🔌', 8: '🔥', 9: '🌀', 10: '🫁', 11: '💊', 12: '🚑', 13: '🔋' };
 const GUIDE = [
   ['Critérios Internacionais de ECG em atletas (IC25)', 'Drezner, Sharma, Papadakis et al. – BJSM, 2026', 'ECG do atleta, semáforo verde/amarelo/vermelho'],
+  ['EAPC/AEPC – Avaliação cardíaca de atletas pediátricos (< 16 anos)', 'Pieles, Cavarretta et al. – Eur Heart J, 2026', 'Rastreio, ECG e eco pediátricos, z-scores'],
+  ['ERC – Diretrizes de ressuscitação', 'Resuscitation, 2025', 'SBV, DAE, SAV e cuidados pós-reanimação'],
   ['HRS – Arritmias no atleta: avaliação, tratamento e regresso ao desporto', 'Lampert et al. – Heart Rhythm, 2024', 'Síncope, EV, canalopatias, FA, WPW, CDI e pacemaker'],
   ['Heart Rhythm vol. 21 (2024) – artigos originais', 'Micra AV, Aveir DR, LEADR, PFA, FV idiopática, mapas de voltagem', 'Tema 13: eletrofisiologia e dispositivos'],
   ['AHA/ACC – Desporto competitivo em atletas com doença CV', 'Kim, Baggish, Levine et al. – JACC/Circulation, 2025', 'Elegibilidade e decisão partilhada'],
@@ -29,6 +31,8 @@ const GUIDE = [
   ['Manual de Cardiologia Desportiva do COI', 'Wilson, Drezner, Sharma (eds.)', 'Base de todos os temas'],
 ];
 const CHANGELOG = [
+  ['3.5.0', 'Novo consenso EAPC/AEPC 2026 sobre atletas pediátricos e diretrizes ERC 2025 de ressuscitação. +54 questões (total: 471), incluindo 7 novos casos clínicos por fases. ECG de 12 derivações, novos traçados (FV, TV, pericardite, enfarte) e ilustrações (válvula bicúspide, derrame). Toque numa imagem para a ampliar. Nova lição: o ECG do atleta jovem.'],
+  ['3.4.0', 'Novo Atlas 3D do coração (anatomia real, BodyParts3D) com quiz de localização por casos clínicos.'],
   ['3.3.0', 'Novo modo Casos clínicos: 12 casos por fases (3–4 passos encadeados, com ECG e imagens). +17 questões nos temas de miocardite/pericardite, coronárias, valvulopatias e emergência. Total: 417 questões. Correções na navegação.'],
   ['3.2.0', 'Versão para PC: Windows (instalador ou portátil), Mac (.dmg) e Linux (.AppImage), na página Releases do GitHub.'],
   ['3.1.1', 'Versão para iPhone/iPad: abrir no Safari e adicionar ao ecrã principal. Funciona sem internet.'],
@@ -118,7 +122,7 @@ function home() {
     <button class="tile big t-blue" data-m="atlas"><span class="ic">🫀</span><b>Atlas 3D do coração</b><small>anatomia real · câmaras, válvulas e coronárias · quiz de localização</small></button>
     <button class="tile t-grey" data-m="harrison"><span class="ic">📚</span><b>Quiz Harrison</b><small>cardiologia geral (v2)</small></button>
   </div>
-  <p class="small" style="text-align:center;margin-top:16px">${QS.length} questões · v${VERSION} · atualizado com IC25, HRS 2024 e AHA/ACC 2025</p>`;
+  <p class="small" style="text-align:center;margin-top:16px">${QS.length} questões · v${VERSION} · atualizado com IC25, HRS 2024, AHA/ACC 2025, EAPC/AEPC 2026 e ERC 2025</p>`;
   requestAnimationFrame(() => { const x = app.querySelector('.xp i'); if (x) x.style.width = x.dataset.w + '%'; });
   app.querySelectorAll('.tile').forEach(t => t.onclick = () => {
     const m = t.dataset.m;
@@ -157,7 +161,7 @@ function question() {
   app.innerHTML = `<div class="qtop"><button class="ghost" id="quit" aria-label="Sair">✕</button><div class="prog"><i style="width:${Z.i / Z.list.length * 100}%"></i></div>
     <span class="hearts">${exam ? '<span class="timer" id="tm"></span>' : (Z.combo >= 2 ? '🔥×' + Z.combo : (Z.i + 1) + '/' + Z.list.length)}</span></div>
   <div class="card qcard"><div class="row"><span class="chip">${ICON[q.t]} ${THEMES[q.t]}</span><span class="chip">${'●'.repeat(q.l)}${'○'.repeat(3 - q.l)}</span></div>
-  ${q.c ? caseBox(q) : ''}<div class="qtext">${q.q}</div>${q.img ? `<div class="media">${GFX.render(q.img)}</div>` : ''}
+  ${q.c ? caseBox(q) : ''}<div class="qtext">${q.q}</div>${q.img ? `<div class="media" role="button" tabindex="0" aria-label="Ampliar imagem">${GFX.render(q.img)}<span class="zhint" aria-hidden="true">🔍 ampliar</span></div>` : ''}
   <div id="opts">${order.map((k, j) => `<button class="opt" data-k="${k}"><span class="k">${'ABCD'[j]}</span><span>${q.o[k]}</span></button>`).join('')}</div><div id="fb"></div></div>`;
   $('#quit').onclick = () => { if (confirm('Sair desta sessão? O progresso das respostas já dadas fica guardado.')) { Z = null; nav('home'); } };
   app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.k, b));
@@ -281,5 +285,18 @@ function more() {
   $('#drk').onclick = () => { S.dark = S.dark == null ? true : S.dark ? false : null; save(); applyTheme(); more(); };
   $('#rst').onclick = () => { if (confirm('Apagar todo o progresso (XP, histórico, medalhas)?')) { localStorage.removeItem(KEY); S = load(); save(); nav('home'); } };
 }
+/* ---------- ampliar imagens (ECG de 12 derivações em ecrãs pequenos) ---------- */
+function zoom(media) {
+  const svg = media.querySelector('svg'); if (!svg) return;
+  const back = document.activeElement, z = document.createElement('div');
+  z.className = 'zoom'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', 'Imagem ampliada');
+  z.innerHTML = `<div class="zbar"><span class="small">Deslize para ver o traçado completo</span><button class="ghost zx" aria-label="Fechar">✕</button></div><div class="zin ${svg.classList.contains('ecg') ? 'wide' : ''}">${svg.outerHTML}</div>`;
+  const close = () => { z.remove(); document.removeEventListener('keydown', key); back && back.focus && back.focus(); };
+  const key = e => { if (e.key === 'Escape') close(); };
+  z.onclick = e => { if (e.target === z || e.target.closest('.zx')) close(); };
+  document.addEventListener('keydown', key); document.body.appendChild(z); z.querySelector('.zx').focus();
+}
+document.addEventListener('click', e => { const m = e.target.closest('.media'); if (m && !e.target.closest('.zoom')) zoom(m); });
+document.addEventListener('keydown', e => { const m = e.target.closest && e.target.closest('.media'); if (m && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); zoom(m); } });
 window.nav = nav;
 render();

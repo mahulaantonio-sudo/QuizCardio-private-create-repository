@@ -198,6 +198,34 @@ const L = [
          [16, 'Estudo eletrofisiológico: recomendado com < 18 anos e padrão persistente, razoável nos adultos.'],
          [22, 'Alto risco: TSV induzível, ERP da via ≤ 250 ms, SPERRI ≤ 250 ms ou vias múltiplas → ablação. Sem alto risco, a ablação continua a ser razoável.'],
          [28, 'Nas vias septais, a crioablação protege o sistema de condução. Nas vias fasciculoventriculares não se ablaciona. Seguimento ≥ 1 ano: recorrência ~8%.']] },
+/* 8 ------------------------------------------------------------- */
+{ id: 'jovem', t: 3, title: 'O ECG do atleta jovem (EAPC/AEPC 2026)', dur: 36,
+  build(svg) {
+    const box = mk(svg, 'rect', { x: 18, y: 40, width: 56, height: 150, rx: 16, fill: '#263238' });
+    const lights = [C.grn, C.yel, C.red].map((c, i) => mk(svg, 'circle', { cx: 46, cy: 70 + i * 46, r: 17, fill: c, opacity: .15 }));
+    const age = mk(svg, 'text', { x: 386, y: 30, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 800, fill: C.blue }, '');
+    const ttl = mk(svg, 'text', { x: 96, y: 30, 'font-size': 14, 'font-weight': 800, fill: C.ink }, '');
+    const g = mk(svg, 'g', {}); let cur = '', upd = null;
+    const sub = mk(svg, 'text', { x: 96, y: 186, 'font-size': 12, 'font-weight': 700, fill: C.mut }, '');
+    const plan = [[0, 'juv', 0, 'NORMAL', 'TWI V1–V3: padrão juvenil', '13 anos'],
+      [7, 'twifem', 1, 'CRITÉRIOS DE ADULTO', 'TWI V1–V3 numa atleta ≥ 16 anos: amarelo', '17 anos'],
+      [14, 'pvc1i', 2, 'INVESTIGAR', 'Qualquer EV no ECG de repouso', '12 anos'],
+      [21, 'lqt', 2, 'ANORMAL', 'QTc ≥ 460 ms (ambos os sexos)', '14 anos'],
+      [28, 'twilat', 2, 'ANORMAL', 'TWI lateral (V5–V6, DI, aVL)', '15 anos']];
+    return t => {
+      let p = plan[0]; for (const q of plan) if (t >= q[0]) p = q;
+      if (p[1] !== cur) { g.replaceChildren(); upd = strip(g, p[1], 96, 46, 290, 120, 5000); cur = p[1]; }
+      upd(Math.min(1, (t - p[0]) / 5));
+      lights.forEach((l, i) => { l.setAttribute('opacity', i === p[2] ? .95 : .15); l.setAttribute('r', i === p[2] ? 17 + Math.sin(t * 6) * 1.5 : 17); });
+      ttl.textContent = p[3]; ttl.setAttribute('fill', [C.grn, '#b7950b', C.red][p[2]]); sub.textContent = p[4]; age.textContent = p[5];
+    };
+  },
+  caps: [[0, 'Rastreio a partir dos 12 anos (no máximo): história, exame e ECG de 12 derivações, de 2 em 2 anos até aos 16.'],
+         [3.5, 'Abaixo dos 16 anos, a TWI em V1–V3 é normal. Abaixo dos 12 anos, até V4 é normal; dos 12 aos 14, V1–V4 é limítrofe.'],
+         [7, 'A partir dos 16 anos usam-se os critérios de adulto (IC25): numa atleta, a TWI em V1–V3 passa a amarela.'],
+         [14, 'Na criança, qualquer número de EV no ECG de repouso leva a eco, prova de esforço e Holter de 24 h.'],
+         [21, 'QT longo: QTc ≥ 460 ms em ambos os sexos. QT curto: < 320 ms. Usar Fridericia se a FC for < 60 ou > 80 bpm.'],
+         [28, 'TWI em 2 ou mais derivações entre V4–V6, DI, DII, aVL e aVF é anormal: eco e, se preciso, RMC.']] }
 ];
 function play(host, lesson, onEnd) {
   host.innerHTML = `<div class="lesson"><svg viewBox="0 0 400 210" class="lsvg"></svg><div class="cap"></div>
