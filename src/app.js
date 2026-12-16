@@ -31,6 +31,7 @@ const GUIDE = [
   ['Manual de Cardiologia Desportiva do COI', 'Wilson, Drezner, Sharma (eds.)', 'Base de todos os temas'],
 ];
 const CHANGELOG = [
+  ['3.5.1', 'Correção do traçado de BAV de 2.º grau Mobitz I: a onda P bloqueada passa a estar bem visível e o que falta é o QRS (não a P).'],
   ['3.5.0', 'Novo consenso EAPC/AEPC 2026 sobre atletas pediátricos e diretrizes ERC 2025 de ressuscitação. +54 questões (total: 471), incluindo 7 novos casos clínicos por fases. ECG de 12 derivações, novos traçados (FV, TV, pericardite, enfarte) e ilustrações (válvula bicúspide, derrame). Toque numa imagem para a ampliar. Nova lição: o ECG do atleta jovem.'],
   ['3.4.0', 'Novo Atlas 3D do coração (anatomia real, BodyParts3D) com quiz de localização por casos clínicos.'],
   ['3.3.0', 'Novo modo Casos clínicos: 12 casos por fases (3–4 passos encadeados, com ECG e imagens). +17 questões nos temas de miocardite/pericardite, coronárias, valvulopatias e emergência. Total: 417 questões. Correções na navegação.'],

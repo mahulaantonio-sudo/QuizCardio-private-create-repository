@@ -179,8 +179,10 @@ S.normal = () => ({ lead: 'DII', beats: regular(860, D, {}) });
 S.brady = () => ({ lead: 'DII', beats: regular(1500, D, {}) });
 S.sinusTachy = () => ({ lead: 'DII', beats: regular(500, D, { qt: 300, tS: 38 }) });
 S.av1 = () => ({ lead: 'DII', beats: regular(950, D, { pr: 340 }) });
-S.mobitz1 = () => { const a = []; let t = 300; const prs = [180, 260, 320, null]; let i = 0;
-  while (t < D - 300) { const pr = prs[i % 4]; if (pr) a.push({ t: t + pr, o: { pr } }); else a.push({ pOnly: t }); t += 820; i++; } return { lead: 'DII', beats: a }; };
+// Mobitz I: PP constante; o PR alonga (180→280→340 ms) até uma P NÃO conduzida (P presente, QRS ausente).
+// PP de 1000 ms e QT mais curto para a P bloqueada ficar isolada, longe da onda T anterior.
+S.mobitz1 = () => { const a = []; let t = 250; const prs = [180, 280, 340, null]; let i = 0;
+  while (t < D - 250) { const pr = prs[i % 4]; if (pr) a.push({ t: t + pr, o: { pr, qt: 360 } }); else a.push({ pOnly: t }); t += 1000; i++; } return { lead: 'DII', beats: a }; };
 S.mobitz2 = () => { const a = []; let t = 300, i = 0; while (t < D - 300) { if (i % 3 === 2) a.push({ pOnly: t }); else a.push({ t: t + 180, o: { pr: 180, w: 130, m: 'rbbb' } }); t += 780; i++; } return { lead: 'V1', beats: a }; };
 S.av2to1 = () => { const a = []; let t = 300, i = 0; while (t < D - 300) { if (i % 2) a.push({ pOnly: t }); else a.push({ t: t + 200, o: { pr: 200 } }); t += 700; i++; } return { lead: 'DII', beats: a }; };
 S.chbWide = () => { const a = []; for (let t = 200; t < D - 200; t += 690) a.push({ pOnly: t }); for (let t = 500; t < D - 300; t += 1650) a.push({ t, o: { p: 0, w: 160, m: 'vt', r: 1, tA: -.35, tS: 60, qt: 460 } }); return { lead: 'DII', beats: a }; };

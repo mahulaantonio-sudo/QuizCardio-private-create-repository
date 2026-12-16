@@ -1,5 +1,8 @@
 # Novidades
 
+## 3.5.1 – dezembro de 2026
+- **Correção do ECG de Mobitz I (Wenckebach)** no Quiz Harrison (questão de imagem e lição animada dos bloqueios AV) e no CardioSport: a onda P não conduzida aparece isolada, no seu lugar regular, e o que falta é o **QRS** (não a onda P). PR 180 → 280 → 340 ms, PP constante.
+
 ## 3.5.0 – dezembro de 2026
 - **Diretrizes novas**: consenso **EAPC/AEPC 2026 sobre avaliação cardíaca de atletas pediátricos** (Pieles, Cavarretta et al., Eur Heart J 2026) e **diretrizes ERC 2025 de ressuscitação**.
 - **+54 questões (total: 471, 104 com imagem)**, incluindo **7 novos casos clínicos por fases** (19 no total): ginasta de 13 anos no rastreio, colapso no treino (ERC 2025), triatleta com pericardite, ciclista masters com enfarte inferior, nadador com válvula bicúspide, remador de 15 anos na zona cinzenta e ciclista com TV monomórfica.

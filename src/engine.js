@@ -44,8 +44,9 @@ const S = {
   brady: () => ({ lead: 'DII', beats: reg(1450, D, { r: 1.5 }) }),
   sarr: () => { const a = []; let t = 300, i = 0; while (t < D - 300) { a.push({ t, o: { r: 1.4 } }); t += 900 + 330 * Math.sin(i++ / 1.4); } return { lead: 'DII', beats: a }; },
   av1: () => ({ lead: 'DII', beats: reg(1150, D, { pr: 270, r: 1.4 }) }),
-  mob1: () => { const a = []; let t = 300; const prs = [190, 270, 330, null]; let i = 0;
-    while (t < D - 300) { const pr = prs[i % 4]; if (pr) a.push({ t: t + pr, o: { pr } }); else a.push({ pOnly: t }); t += 900; i++; } return { lead: 'DII', beats: a }; },
+  // Mobitz I: PP constante; o PR alonga até uma P NÃO conduzida (P presente, QRS ausente). P bloqueada isolada da T.
+  mob1: () => { const a = []; let t = 250; const prs = [180, 280, 340, null]; let i = 0;
+    while (t < D - 250) { const pr = prs[i % 4]; if (pr) a.push({ t: t + pr, o: { pr, qt: 360 } }); else a.push({ pOnly: t }); t += 1000; i++; } return { lead: 'DII', beats: a }; },
   mob2: () => { const a = []; let t = 300, i = 0; while (t < D - 300) { if (i % 3 === 2) a.push({ pOnly: t }); else a.push({ t: t + 170, o: { pr: 170 } }); t += 820; i++; } return { lead: 'DII', beats: a }; },
   chb: () => { const a = []; for (let t = 200; t < D - 200; t += 700) a.push({ pOnly: t }); for (let t = 450; t < D - 300; t += 1700) a.push({ t, o: { p: 0, w: 150, m: 'pvcP', r: 1, tA: -.35, tS: 60, qt: 470 } }); return { lead: 'DII', beats: a }; },
   erp: () => ({ lead: 'V4', beats: reg(1150, D, { r: 1.7, s: .1, j: .22, st: .18, tA: .55, tS: 55 }) }),
