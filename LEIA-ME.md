@@ -8,6 +8,7 @@ Versão 3.3.0. App de estudo de cardiologia desportiva, atualizada segundo as di
 - **7 lições animadas com legendas**: coração de atleta vs MCH, semáforo IC25, origem das EV, PCR em campo, TVPC na prova de esforço, regresso ao desporto após miocardite e WPW no atleta.
 - **Gamificação**: mascote animada (o Batimento), XP, níveis, sequência de dias, medalhas, confettis e sons.
 - **Progresso**: acerto por tema, gráfico dos últimos 14 dias e histórico de notas.
+- **Atlas 3D do coração** (v3.4): modelo anatómico real (BodyParts3D, © 2008 DBCLS, CC BY-SA 2.1 JP — ver `LICENSE-BodyParts3D.txt`) com quiz de localização por casos clínicos.
 - O **Quiz Harrison (v2)**, de cardiologia geral, continua disponível a partir do ecrã inicial.
 - Lembrete diário às 21h00.
 

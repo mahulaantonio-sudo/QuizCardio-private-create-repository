@@ -32,11 +32,21 @@ from collections import Counter
 c = Counter(q['t'] for q in out); im = sum(1 for q in out if 'img' in q)
 print(f"v{VERSION}: {len(out)} questões ({im} com imagem)"); print(dict(sorted(c.items())))
 
+# ---- atlas 3D do coração (página própria, tudo embutido para funcionar offline) ----
+AT = os.path.join(ROOT, 'src/atlas')
+atl = open(os.path.join(AT, 'atlas.tpl.html'), encoding='utf-8').read()
+atl = atl.replace('/*@style.css@*/', open(os.path.join(ROOT, 'src/style.css'), encoding='utf-8').read())
+for name in ('three.min.js', 'coracao_modelo.js', 'atlas.js'):
+    atl = atl.replace('/*@' + name + '@*/', open(os.path.join(AT, name), encoding='utf-8').read().replace('</script', '<\\/script'))
+atl = atl.replace('@KEY@', json.dumps(re.search(r"const KEY = '([^']+)'", open(os.path.join(ROOT, 'src/app.js'), encoding='utf-8').read()).group(1)))
+open(os.path.join(ROOT, 'app/src/main/assets/atlas.html'), 'w', encoding='utf-8').write(atl)
+print('atlas.html:', len(atl) // 1024, 'kB')
+
 # ---- versão web/iPhone (PWA) em build/web ----
 import shutil
 W = os.path.join(ROOT, 'build/web'); shutil.rmtree(W, ignore_errors=True); os.makedirs(W)
 A = os.path.join(ROOT, 'app/src/main/assets')
-for f in ('index.html', 'harrison.html'): shutil.copy(os.path.join(A, f), W)
+for f in ('index.html', 'harrison.html', 'atlas.html'): shutil.copy(os.path.join(A, f), W)
 for f in os.listdir(os.path.join(ROOT, 'pwa')):
     src = open(os.path.join(ROOT, 'pwa', f), 'rb').read()
     if f == 'sw.js': src = src.replace(b'@VERSION@', VERSION.encode())

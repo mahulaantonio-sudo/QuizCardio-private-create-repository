@@ -115,6 +115,7 @@ function home() {
     <button class="tile t-green" data-m="themes"><span class="ic">🗂️</span><b>Por tema</b><small>13 temas</small></button>
     <button class="tile t-orange" data-m="review"><span class="ic">🔁</span><b>Rever erros</b><small>${QS.filter(q => S.box[q.id] && S.box[q.id].b === 0).length} por rever</small></button>
     <button class="tile t-teal" data-m="lessons"><span class="ic">🎬</span><b>Lições animadas</b><small>${LESSONS.list.length} vídeos com legendas</small></button>
+    <button class="tile big t-blue" data-m="atlas"><span class="ic">🫀</span><b>Atlas 3D do coração</b><small>anatomia real · câmaras, válvulas e coronárias · quiz de localização</small></button>
     <button class="tile t-grey" data-m="harrison"><span class="ic">📚</span><b>Quiz Harrison</b><small>cardiologia geral (v2)</small></button>
   </div>
   <p class="small" style="text-align:center;margin-top:16px">${QS.length} questões · v${VERSION} · atualizado com IC25, HRS 2024 e AHA/ACC 2025</p>`;
@@ -125,6 +126,7 @@ function home() {
     if (m === 'cases') return casesView();
     if (m === 'lessons') return nav('lessons');
     if (m === 'harrison') return location.href = 'harrison.html';
+    if (m === 'atlas') return location.href = 'atlas.html';
     start(m);
   });
 }

@@ -1,5 +1,12 @@
 # Novidades
 
+## 3.4.0 – dezembro de 2026
+- **Novo: Atlas 3D do coração** (botão 🫀 no ecrã inicial), com anatomia real derivada do BodyParts3D (CC BY-SA 2.1 JP):
+  - 21 estruturas: 4 câmaras, músculos papilares, válvulas tricúspide, mitral, pulmonar e aórtica (esquemática), tronco comum, DA, Cx, CD e DP, seio coronário, aorta e troncos supra-aórticos, tronco pulmonar, veias pulmonares, VCS e VCI.
+  - Rodar, zoom, vistas (anterior, laterais, posterior, base valvular), camadas, legendas, ocultar/isolar; cada estrutura com anatomia e relevância em cardiologia desportiva.
+  - **Quiz 3D**: 10 casos (de 18) em que se toca na estrutura no modelo — MCH, CAVD, origem anómala de coronária, enfartes por território, Marfan, bicúspide, prolapso mitral arritmogénico, ablação de FA/flutter, Ebstein, TRC, TEP, coartação.
+  - Funciona sem internet (Android, PC e iPhone).
+
 ## 3.3.0 – dezembro de 2026
 - **Novo modo Casos clínicos**: 12 casos por fases (3–4 passos encadeados: diagnóstico → exames → decisão → regresso ao desporto), 9 deles com ECG/imagem. Exemplos: MCH apical, NILVS, miocardite, SQTL na natação, Marfan, PCR em campo, TVPC, WPW, FA no veterano, anomalia coronária e TWI anterior feminina (IC25).
 - +17 questões nos temas com menos conteúdo (miocardite/pericardite, coronárias, valvulopatias, emergência).

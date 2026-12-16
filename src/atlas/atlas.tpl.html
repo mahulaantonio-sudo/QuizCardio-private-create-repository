@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e53935">
+<title>CardioSport – Atlas 3D do coração</title>
+<style>/*@style.css@*/
+.a3d{position:relative;height:min(58vh,520px);min-height:300px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,var(--card),var(--bg2) 75%);margin:12px 0 10px;touch-action:none}
+.a3d canvas{display:block;width:100%;height:100%}
+.a3d-legendas{position:absolute;inset:0;pointer-events:none}
+.a3d-leg{position:absolute;transform:translate(-50%,-50%);background:rgba(60,20,20,.86);color:#fff;font-size:11px;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.a3d-leg.on{background:var(--acc);font-weight:700;z-index:2}
+.a3d-barra{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.ch{flex:none;white-space:nowrap;padding:6px 12px;font-size:13px;border-radius:999px;background:var(--card)}
+.ch.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.caso{font-weight:600}
+.fbk.ok{background:var(--okbg)}.fbk.ko{background:var(--kobg)}
+a.ghost{color:var(--mut);text-decoration:none;padding:10px 4px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>window.CS_KEY = @KEY@;</script>
+<script>/*@three.min.js@*/</script>
+<script>/*@coracao_modelo.js@*/</script>
+<script>/*@atlas.js@*/</script>
+</body>
+</html>

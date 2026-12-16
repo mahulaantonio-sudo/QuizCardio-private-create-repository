@@ -1,0 +1,11 @@
+O modelo 3D do coração (src/atlas/coracao_modelo.js, embutido em atlas.html) é derivado de:
+
+BodyParts3D, Copyright (c) 2008 Life Science Integrated Database Center (DBCLS),
+licenciado sob Creative Commons Atribuição-CompartilhaIgual 2.1 Japão (CC BY-SA 2.1 JP).
+https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en
+Fonte utilizada: https://github.com/Kevin-Mattheus-Moerman/BodyParts3D
+
+Alterações: recorte em torno do coração, simplificação da malha, divisão da parede em quatro câmaras por regiões
+aproximadas (pontos de referência: válvulas, músculos papilares, veias cavas e pulmonares), quantização em 16 bits.
+O ficheiro derivado é distribuído sob a mesma licença. A válvula aórtica é um esquema desenhado por código.
+Gerar de novo: python3 tools/atlas3d/coracao.py src/atlas/coracao_modelo.js (requer trimesh, fast-simplification).
