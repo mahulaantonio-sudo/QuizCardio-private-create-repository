@@ -1,5 +1,8 @@
 # Novidades
 
+## 3.2.0 – dezembro de 2026
+- **Versão para PC**: instalador e versão portátil para Windows, .dmg para Mac (Intel e Apple Silicon) e AppImage para Linux. Funciona sem internet e guarda o progresso no computador.
+
 ## 3.1.1 – dezembro de 2026
 - **Versão para iPhone/iPad** (app web instalável pelo Safari, funciona sem internet), publicada automaticamente no GitHub Pages.
 - Ícone novo com o Batimento.

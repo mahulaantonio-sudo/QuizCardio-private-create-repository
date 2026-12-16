@@ -36,7 +36,7 @@ jobs:
         with:
           tag_name: v${{ env.APP_VERSION }}-build${{ github.run_number }}
           name: CardioSport ${{ env.APP_VERSION }} (build ${{ github.run_number }})
-          body: Abra este link no telemóvel, descarregue CardioSport.apk e instale-o. Novidades em CHANGELOG.md.
+          body: "Android: CardioSport.apk · Windows: CardioSport-Windows-Instalador (ou Portatil) .exe · Mac: CardioSport-Mac .dmg · Linux: .AppImage. Os ficheiros de PC aparecem uns minutos depois do APK. Novidades em CHANGELOG.md."
           files: CardioSport.apk
       - name: Guardar APK na branch apk
         run: |
@@ -49,3 +49,52 @@ jobs:
           rm -rf /tmp/site && cp -r build/web /tmp/site && touch /tmp/site/.nojekyll
           git checkout --orphan gh-pages && git rm -rf -q . && cp -r /tmp/site/. .
           git add -A && git commit -qm "Web/iPhone ${{ env.APP_VERSION }} build ${{ github.run_number }}" && git push -f origin gh-pages
+
+  desktop:
+    name: Versão PC (${{ matrix.os }})
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Gerar a app e copiar para o Electron
+        run: |
+          python3 tools/build.py
+          echo "APP_VERSION=$(cat VERSION)" >> $GITHUB_ENV
+          rm -rf desktop/app && cp -r build/web desktop/app
+      - name: Compilar instaladores
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm install --no-audit --no-fund
+          npm pkg set version="$(cat ../VERSION)"
+          npx electron-builder --publish never
+          ls -la dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CardioSport-PC-${{ matrix.os }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.dmg
+            desktop/dist/*.AppImage
+      - name: Juntar à Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.APP_VERSION }}-build${{ github.run_number }}
+          files: |
+            desktop/dist/*.exe
+            desktop/dist/*.dmg
+            desktop/dist/*.AppImage

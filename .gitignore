@@ -6,3 +6,6 @@ local.properties
 *.iml
 __pycache__/
 build/
+desktop/node_modules/
+desktop/dist/
+desktop/app/

@@ -1,0 +1,24 @@
+{
+  "name": "cardiosport",
+  "productName": "CardioSport",
+  "version": "3.2.0",
+  "description": "CardioSport – Quiz de Cardiologia Desportiva",
+  "author": "Mahula António",
+  "main": "main.js",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "pt.mahula.cardiosport",
+    "productName": "CardioSport",
+    "files": ["main.js", "app/**"],
+    "directories": { "buildResources": "build", "output": "dist" },
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "artifactName": "CardioSport-Windows-Instalador-${version}.${ext}" },
+    "portable": { "artifactName": "CardioSport-Windows-Portatil-${version}.${ext}" },
+    "mac": { "target": [{ "target": "dmg", "arch": ["universal"] }], "category": "public.app-category.education", "identity": null, "artifactName": "CardioSport-Mac-${version}.${ext}" },
+    "linux": { "target": ["AppImage"], "category": "Education", "artifactName": "CardioSport-Linux-${version}.${ext}" }
+  }
+}

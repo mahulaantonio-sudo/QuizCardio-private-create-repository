@@ -1,6 +1,6 @@
 # CardioSport – Quiz de Cardiologia Desportiva (Android)
 
-Versão 3.1.0. App de estudo de cardiologia desportiva, atualizada segundo as diretrizes internacionais em vigor (dezembro de 2026). Funciona sem internet.
+Versão 3.2.0. App de estudo de cardiologia desportiva, atualizada segundo as diretrizes internacionais em vigor (dezembro de 2026). Funciona sem internet.
 
 ## O que tem
 - **361 questões em 13 temas**: 276 escritas e 85 com imagem (traçados de ECG do atleta, painéis de extrassístoles em 4 derivações, esquemas de eco, RMC, angio-TC e DAE).
@@ -20,6 +20,17 @@ Cada envio (push) para a branch `main` compila o APK automaticamente no GitHub A
 2. No telemóvel, abra o ficheiro e autorize "Instalar apps de origem desconhecida".
 
 Instalar por cima da versão anterior mantém o progresso guardado.
+
+## PC (Windows, Mac, Linux)
+Na página **Releases** do repositório (versão mais recente):
+| Sistema | Ficheiro | Notas |
+|---|---|---|
+| Windows | `CardioSport-Windows-Instalador-x.y.z.exe` | Instala com atalho no ambiente de trabalho. Se o SmartScreen avisar: **Mais informações → Executar mesmo assim**. |
+| Windows (sem instalar) | `CardioSport-Windows-Portatil-x.y.z.exe` | Abre diretamente, por exemplo a partir de uma pen. |
+| Mac | `CardioSport-Mac-x.y.z.dmg` | Arrastar para Aplicações. Na 1.ª vez: botão direito → **Abrir**. Se disser "danificada": `xattr -cr /Applications/CardioSport.app` no Terminal. |
+| Linux | `CardioSport-Linux-x.y.z.AppImage` | `chmod +x` e abrir. |
+
+As apps de PC não têm assinatura digital paga, por isso o sistema mostra um aviso na primeira abertura.
 
 ## iPhone / iPad
 Os iPhones não instalam APK. A app está disponível como app web instalável:

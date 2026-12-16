@@ -26,6 +26,7 @@ const GUIDE = [
   ['Manual de Cardiologia Desportiva do COI', 'Wilson, Drezner, Sharma (eds.)', 'Base de todos os temas'],
 ];
 const CHANGELOG = [
+  ['3.2.0', 'Versão para PC: Windows (instalador ou portátil), Mac (.dmg) e Linux (.AppImage), na página Releases do GitHub.'],
   ['3.1.1', 'Versão para iPhone/iPad: abrir no Safari e adicionar ao ecrã principal. Funciona sem internet.'],
   ['3.1.0', 'Consenso HRS 2024 sobre arritmias no atleta e 18 artigos da Heart Rhythm 2024: +85 questões, novo tema 13 (eletrofisiologia, dispositivos e ablação) e nova lição animada sobre WPW no atleta.'],
   ['3.0.0', 'Nova app de Cardiologia Desportiva: 276 questões (85 com ECG ou ilustração), 12 temas, IC25 e AHA/ACC 2025, 6 lições animadas, mascote, XP, níveis, medalhas, repetição espaçada, exame simulado e desafio de ECG. O quiz de Harrison continua disponível.'],
