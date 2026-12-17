@@ -25,7 +25,7 @@ for i, q in enumerate(qs):
     out.append(d)
 bank = dict(version=VERSION, themes=THEMES, questions=out)
 tpl = open(os.path.join(ROOT, 'src/index.tpl.html'), encoding='utf-8').read()
-for name in ('style.css', 'engine.js', 'lessons.js', 'sav.js', 'app.js'):
+for name in ('style.css', 'engine.js', 'lessons.js', 'sav.js', 'farmacos.js', 'doencas.js', 'app.js'):
     tpl = tpl.replace('/*@' + name + '@*/', open(os.path.join(ROOT, 'src', name), encoding='utf-8').read())
 tpl = tpl.replace('@BANK@', json.dumps(bank, ensure_ascii=False).replace('</', '<\\/')).replace('@VERSION@', VERSION)
 open(os.path.join(ROOT, 'app/src/main/assets/index.html'), 'w', encoding='utf-8').write(tpl)

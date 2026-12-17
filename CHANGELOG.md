@@ -1,5 +1,9 @@
 # Novidades
 
+## 3.7.0 – dezembro de 2026
+- **💊 Fármacos**: 86 fichas em 23 famílias, com pesquisa e filtro por família. Cada ficha tem família, mecanismo de ação, semivida, eliminação, dose habitual de adulto, uso por doença e combinações, complicações, particularidades, associações a evitar, contraindicações e monitorização.
+- **🫀 Doenças cardíacas**: 25 doenças (coronárias, IC e miocárdio, arritmias, valvulopatias e endocardite, vascular e pulmonar, pericárdio e doenças frequentes em África: cardiopatia reumática e endomiocardiofibrose). Cada uma tem definição, causas, clínica, diagnóstico, estratificação, **tratamento por fases** com ligação direta à ficha de cada fármaco, complicações e orientação para o desporto.
+
 ## 3.6.1 – dezembro de 2026
 - **3 lições animadas de SAV** (tema 14), também acessíveis nos separadores PCR e Peri-paragem do guia SAV e fármacos:
   - *Algoritmo de SAV: desfibrilhável ou não?* – ciclos de 2 min, choques, adrenalina e amiodarona (ERC vs AHA), 4 H e 4 T.

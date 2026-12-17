@@ -37,6 +37,7 @@ const GUIDE = [
   ['Manual de Cardiologia Desportiva do COI', 'Wilson, Drezner, Sharma (eds.)', 'Base de todos os temas'],
 ];
 const CHANGELOG = [
+  ['3.7.0', 'Dois botões novos: Fármacos (86 fichas com família, mecanismo, semivida, eliminação, dose, uso por doença, complicações e associações a evitar) e Doenças cardíacas (25 doenças com diagnóstico, tratamento por fases ligado às fichas, complicações e desporto).'],
   ['3.6.1', 'Três lições animadas de SAV: algoritmo da paragem cardíaca, bradicardia e taquicardia com pulso, e cuidados após o ROSC. Também acessíveis no guia SAV e fármacos.'],
   ['3.6.0', 'Nova secção SAV e fármacos: algoritmos ERC/AHA 2025 por fases, doses de urgência e combinações das diretrizes por doença. Novo tema 14 com 56 questões e 3 casos. Revisão de todos os temas e do Quiz Harrison com as diretrizes ESC 2024–2026 (IC 2026, 5.ª Definição de EAM, valvulopatias 2025).'],
   ['3.5.1', 'Correção do traçado de BAV de 2.º grau Mobitz I: a onda P bloqueada passa a estar bem visível e o que falta é o QRS (não a P).'],
@@ -126,6 +127,8 @@ function home() {
     <button class="tile t-purple" data-m="exam"><span class="ic">🎓</span><b>Exame simulado</b><small>40 questões · 50 min</small></button>
     <button class="tile big t-pink" data-m="cases"><span class="ic">🩺</span><b>Casos clínicos</b><small>${Object.keys(CASES).length} casos por fases · decisões passo a passo</small></button>
     <button class="tile big t-navy" data-m="sav"><span class="ic">💉</span><b>SAV e fármacos</b><small>algoritmos ERC/AHA 2025 · doses de urgência · combinações das diretrizes por doença</small></button>
+    <button class="tile t-plum" data-m="farm"><span class="ic">💊</span><b>Fármacos</b><small>${FARM.list.length} fichas: ação, semivida, interações</small></button>
+    <button class="tile t-crim" data-m="doen"><span class="ic">🫀</span><b>Doenças cardíacas</b><small>diagnóstico e tratamento por fases</small></button>
     <button class="tile t-green" data-m="themes"><span class="ic">🗂️</span><b>Por tema</b><small>${Object.keys(THEMES).length} temas</small></button>
     <button class="tile t-orange" data-m="review"><span class="ic">🔁</span><b>Rever erros</b><small>${QS.filter(q => S.box[q.id] && S.box[q.id].b === 0).length} por rever</small></button>
     <button class="tile t-teal" data-m="lessons"><span class="ic">🎬</span><b>Lições animadas</b><small>${LESSONS.list.length} vídeos com legendas</small></button>
@@ -139,6 +142,8 @@ function home() {
     if (m === 'themes') return themesView();
     if (m === 'cases') return casesView();
     if (m === 'sav') return savView();
+    if (m === 'farm') { route = 'farm'; drawNav(); return FARM.view(app, () => nav('home')); }
+    if (m === 'doen') { route = 'doen'; drawNav(); return DOEN.view(app, () => nav('home')); }
     if (m === 'lessons') return nav('lessons');
     if (m === 'harrison') return location.href = 'harrison.html';
     if (m === 'atlas') return location.href = 'atlas.html';

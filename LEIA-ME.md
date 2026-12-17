@@ -48,6 +48,8 @@ src/                  código da app (editar aqui)
   engine.js           ECG do atleta, painéis de EV, ilustrações, mascote
   lessons.js          lições animadas
   sav.js              guia de consulta SAV e fármacos (v3.6)
+  farmacos.js         fichas de fármacos cardiovasculares (v3.7)
+  doencas.js          doenças cardíacas e tratamento por fases (v3.7)
   style.css, index.tpl.html
 tools/
   bank_texto.py       questões escritas
