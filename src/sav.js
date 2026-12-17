@@ -268,16 +268,20 @@ ${D('🩹 Trauma', '<ul><li>Tratar primeiro as causas reversíveis: hemorragia (
 ${D('🔪 Pós-cirurgia cardíaca e hemodinâmica', '<ul><li>FV presenciada: até 3 choques seguidos antes das compressões.</li><li>Pós-cirurgia: ressternotomia urgente se não houver ROSC (até 5 min); pacing pelos fios epicárdicos na assistolia ou bradicardia extrema.</li><li>Laboratório de hemodinâmica: compressão mecânica ou ECPR para manter a ICP.</li></ul>' + SRC('ERC 2025 – Situações especiais'))}`;
 
 const TABS = [['pcr', '🫀 PCR', pcr], ['peri', '⚡ Peri-paragem', peri], ['drugs', '💉 Fármacos de urgência', drugs], ['combo', '💊 Combinações por doença', combo], ['esp', '⚠️ Situações especiais', esp]];
-function view(app, sel, onBack, onTrain) {
+const LES = { pcr: ['sav_pcr', 'sav_rosc'], peri: ['sav_peri'] };
+function view(app, sel, onBack, onTrain, onSeen) {
   sel = sel || 'pcr';
+  const ls = (LES[sel] || []).map(id => LESSONS.list.find(l => l.id === id)).filter(Boolean);
   app.innerHTML = `<div class="row" style="margin-bottom:10px"><button class="ghost" id="bk">← Voltar</button><h2 style="margin:0">SAV e fármacos</h2></div>
   <p class="sub" style="margin:0 0 10px">Guia de consulta por fases, com as diretrizes ERC/AHA 2025 e ESC/ACC/AHA 2024–2026. Confirme sempre as doses no RCM e no protocolo local.</p>
   <div class="gtabs" role="tablist">${TABS.map(([id, l]) => `<button role="tab" aria-selected="${id === sel}" class="${id === sel ? 'on' : ''}" data-g="${id}">${l}</button>`).join('')}</div>
+  ${ls.length ? `<div class="card" style="padding:10px 12px"><div class="small" style="font-weight:700;margin-bottom:6px">🎬 Lições animadas</div>${ls.map(l => `<button class="ghost" style="width:100%;margin:3px 0;text-align:left" data-ls="${l.id}">▶ ${l.title} · ${l.dur} s</button>`).join('')}<div id="glh"></div></div>` : ''}
   <div class="card guide">${TABS.find(t => t[0] === sel)[2]}</div>
   <button class="pri" id="trn" style="width:100%">🎯 Treinar: questões e casos de SAV e fármacos</button>`;
   app.querySelector('#bk').onclick = onBack;
   app.querySelector('#trn').onclick = onTrain;
-  app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { view(app, b.dataset.g, onBack, onTrain); window.scrollTo(0, 0); });
+  app.querySelectorAll('[data-ls]').forEach(b => b.onclick = () => { const l = LESSONS.list.find(x => x.id === b.dataset.ls); LESSONS.play(app.querySelector('#glh'), l, () => onSeen && onSeen(l.id)); });
+  app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { view(app, b.dataset.g, onBack, onTrain, onSeen); window.scrollTo(0, 0); });
 }
 return { view };
 })();

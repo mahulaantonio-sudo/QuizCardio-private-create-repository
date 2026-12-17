@@ -37,6 +37,7 @@ const GUIDE = [
   ['Manual de Cardiologia Desportiva do COI', 'Wilson, Drezner, Sharma (eds.)', 'Base de todos os temas'],
 ];
 const CHANGELOG = [
+  ['3.6.1', 'Três lições animadas de SAV: algoritmo da paragem cardíaca, bradicardia e taquicardia com pulso, e cuidados após o ROSC. Também acessíveis no guia SAV e fármacos.'],
   ['3.6.0', 'Nova secção SAV e fármacos: algoritmos ERC/AHA 2025 por fases, doses de urgência e combinações das diretrizes por doença. Novo tema 14 com 56 questões e 3 casos. Revisão de todos os temas e do Quiz Harrison com as diretrizes ESC 2024–2026 (IC 2026, 5.ª Definição de EAM, valvulopatias 2025).'],
   ['3.5.1', 'Correção do traçado de BAV de 2.º grau Mobitz I: a onda P bloqueada passa a estar bem visível e o que falta é o QRS (não a P).'],
   ['3.5.0', 'Novo consenso EAPC/AEPC 2026 sobre atletas pediátricos e diretrizes ERC 2025 de ressuscitação. +54 questões (total: 471), incluindo 7 novos casos clínicos por fases. ECG de 12 derivações, novos traçados (FV, TV, pericardite, enfarte) e ilustrações (válvula bicúspide, derrame). Toque numa imagem para a ampliar. Nova lição: o ECG do atleta jovem.'],
@@ -144,7 +145,7 @@ function home() {
     start(m);
   });
 }
-function savView(tab) { route = 'sav'; drawNav(); SAVG.view(app, tab, () => nav('home'), () => start('theme', 14)); window.scrollTo(0, 0); }
+function savView(tab) { route = 'sav'; drawNav(); SAVG.view(app, tab, () => nav('home'), () => start('theme', 14), id => markLesson(id)); window.scrollTo(0, 0); }
 function themesView() {
   app.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="ghost" id="bk">← Voltar</button><h2 style="margin:0">Escolha um tema</h2></div>` +
     Object.entries(THEMES).map(([t, n]) => { const s = S.th[t] || { n: 0, c: 0 }, tot = FREE.filter(q => q.t == t).length, p = s.n ? Math.round(s.c / s.n * 100) : 0;

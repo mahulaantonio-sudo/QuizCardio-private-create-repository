@@ -1,5 +1,11 @@
 # Novidades
 
+## 3.6.1 – dezembro de 2026
+- **3 lições animadas de SAV** (tema 14), também acessíveis nos separadores PCR e Peri-paragem do guia SAV e fármacos:
+  - *Algoritmo de SAV: desfibrilhável ou não?* – ciclos de 2 min, choques, adrenalina e amiodarona (ERC vs AHA), 4 H e 4 T.
+  - *Bradicardia e taquicardia com pulso* – sinais adversos, atropina e pacing, cardioversão sincronizada, os 4 tipos de taquicardia estável.
+  - *Depois do ROSC* – alvos de SpO₂, PaCO₂, PAM e temperatura, coronariografia, convulsões e prognóstico (ERC-ESICM 2025).
+
 ## 3.6.0 – dezembro de 2026
 - **Nova secção SAV e fármacos** (botão 💉 no ecrã inicial), guia de consulta por fases em 5 separadores:
   - **PCR**: algoritmo de SAV (ERC 2025 e AHA 2025, com as diferenças entre ambos), desfibrilhação, via aérea, 4 H e 4 T, cuidados pós-reanimação (ERC-ESICM 2025).

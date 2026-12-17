@@ -225,7 +225,134 @@ const L = [
          [7, 'A partir dos 16 anos usam-se os critérios de adulto (IC25): numa atleta, a TWI em V1–V3 passa a amarela.'],
          [14, 'Na criança, qualquer número de EV no ECG de repouso leva a eco, prova de esforço e Holter de 24 h.'],
          [21, 'QT longo: QTc ≥ 460 ms em ambos os sexos. QT curto: < 320 ms. Usar Fridericia se a FC for < 60 ou > 80 bpm.'],
-         [28, 'TWI em 2 ou mais derivações entre V4–V6, DI, DII, aVL e aVF é anormal: eco e, se preciso, RMC.']] }
+         [28, 'TWI em 2 ou mais derivações entre V4–V6, DI, DII, aVL e aVF é anormal: eco e, se preciso, RMC.']] },
+/* 9 ------------------------------------------------------------- */
+{ id: 'sav_pcr', t: 14, title: 'Algoritmo de SAV: desfibrilhável ou não?', dur: 44,
+  build(svg) {
+    const ttl = mk(svg, 'text', { x: 200, y: 22, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: C.ink }, '');
+    const gVF = mk(svg, 'g', {}), gNS = mk(svg, 'g', { opacity: 0 }), gH = mk(svg, 'g', { opacity: 0 });
+    const ecgVF = strip(gVF, 'vf', 20, 30, 360, 58, 3000);
+    // ramo não desfibrilhável: linha isoelétrica (assistolia) desenhada progressivamente
+    mk(gNS, 'rect', { x: 20, y: 30, width: 360, height: 58, fill: '#fff7f6', stroke: '#f2c4bf', rx: 6 });
+    let d = 'M20 64'; for (let x = 22; x <= 380; x += 4) d += ` L${x} ${(64 + Math.sin(x / 23) * 1.2 + Math.sin(x / 7) * .5).toFixed(1)}`;
+    const flat = mk(gNS, 'path', { d, fill: 'none', stroke: C.ink, 'stroke-width': 1.5 }); const flatLen = 400;
+    flat.setAttribute('stroke-dasharray', flatLen); flat.setAttribute('stroke-dashoffset', flatLen);
+    mk(gNS, 'text', { x: 372, y: 46, 'text-anchor': 'end', 'font-size': 10, 'font-weight': 700, fill: C.mut }, 'assistolia / AESP');
+    // linha temporal de 5 ciclos de 2 min (partilhada)
+    const cyc = [], bolts = [];
+    for (let i = 0; i < 5; i++) {
+      const x = 22 + i * 73; mk(svg, 'rect', { x, y: 112, width: 64, height: 22, rx: 6, fill: '#eceff1' });
+      cyc.push(mk(svg, 'rect', { x, y: 112, width: 0, height: 22, rx: 6, fill: C.blue2 }));
+      mk(svg, 'text', { x: x + 32, y: 127, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: C.ink }, `RCP 2 min`);
+      bolts.push(mk(svg, 'path', { d: `M${x + 6} 96 l-6 9 h5 l-3 9 l9 -12 h-5 l4 -6z`, fill: C.org, opacity: 0 }));
+    }
+    const drugsVF = [[2, 'Adrenalina 1 mg', C.red], [2, 'Amiodarona 300 mg', C.blue], [4, 'Adrenalina 1 mg', C.red], [4, 'Amiodarona 150 mg', C.blue]]
+      .map(([c, txt, col], i) => ({ c, e: pill(gVF, Math.min(22 + c * 73 + 32, 312), 152 + (i % 2) * 28, 136, txt, col) }));
+    const drugsNS = [0, 2, 4].map(c => ({ c, e: pill(gNS, Math.max(70, Math.min(22 + c * 73 + 32, 330)), 152, 116, 'Adrenalina 1 mg', C.red) }));
+    const lab = mk(svg, 'text', { x: 200, y: 206, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: C.mut }, '');
+    const H = ['Hipoxia', 'Hipovolemia', 'Hipo/hiperK⁺', 'Hipotermia', 'Trombose coronária', 'Trombose pulmonar', 'Pneumotórax hipertensivo', 'Tamponamento', 'Tóxicos'];
+    const hs = H.map((h, i) => pill(gH, i < 4 ? 100 : 300, 52 + (i < 4 ? i : i - 4) * 30, i < 4 ? 150 : 170, h, i < 4 ? C.org : C.grn));
+    const tl = svg.querySelectorAll('rect[fill="#eceff1"], text');
+    return t => {
+      const vf = t < 22, ns = t >= 22 && t < 35, h = t >= 35;
+      ttl.textContent = vf ? 'FV / TV sem pulso: desfibrilhável' : ns ? 'AESP / assistolia: não desfibrilhável' : 'Em ambos: procurar os 4 H e 4 T';
+      gVF.setAttribute('opacity', vf ? 1 : 0); gNS.setAttribute('opacity', ns ? 1 : 0); gH.setAttribute('opacity', h ? 1 : 0);
+      if (vf) ecgVF(Math.min(1, t / 4));
+      if (ns) flat.setAttribute('stroke-dashoffset', flatLen * (1 - Math.min(1, (t - 22) / 3)));
+      const base = vf ? 5 : 25, span = vf ? 3.2 : 2;  // segundos de animação por ciclo
+      cyc.forEach((r, i) => { r.setAttribute('width', h ? 0 : 64 * Math.max(0, Math.min(1, (t - base - i * span) / span))); r.parentNode && r.setAttribute('opacity', h ? 0 : 1); });
+      bolts.forEach((b, i) => b.setAttribute('opacity', vf && t >= base + i * span - .2 ? 1 : 0));
+      drugsVF.forEach(o => o.e.setAttribute('opacity', t >= base + o.c * span ? 1 : 0));
+      drugsNS.forEach(o => o.e.setAttribute('opacity', t >= base + o.c * span ? 1 : 0));
+      hs.forEach((e, i) => e.setAttribute('opacity', t >= 35 + i * .5 ? 1 : 0));
+      svg.querySelectorAll('rect[fill="#eceff1"]').forEach(r => r.setAttribute('opacity', h ? 0 : 1));
+      svg.querySelectorAll('text').forEach(x => { if (x.textContent === 'RCP 2 min') x.setAttribute('opacity', h ? 0 : 1); });
+      lab.textContent = vf ? (t < 5 ? 'Analisar o ritmo: FV' : 'Choque → RCP 2 min, sem pesquisar pulso · pausas < 5 s') : ns ? 'Adrenalina logo que possível, depois a cada 3–5 min' : 'Tratar a causa enquanto a RCP continua';
+    };
+  },
+  caps: [[0, 'Paragem cardíaca: analise o ritmo. FV e TV sem pulso são desfibrilháveis; AESP e assistolia não.'],
+         [5, 'FV: choque (bifásico ≥ 150 J no ERC) e retome logo as compressões durante 2 min. Só depois volte a analisar.'],
+         [11, 'Após o 3.º choque: adrenalina 1 mg e amiodarona 300 mg (ERC 2025). Na AHA 2025, a 1.ª adrenalina pode vir após o 2.º choque.'],
+         [17, 'Após o 5.º choque: amiodarona 150 mg. A adrenalina repete-se a cada 3–5 min, ou seja, em ciclos alternados.'],
+         [22, 'Ritmo não desfibrilhável: RCP de alta qualidade e adrenalina 1 mg logo que haja acesso IV (ou IO se o IV falhar).'],
+         [28, 'Reavalie o ritmo a cada 2 min. Se passar a FV, mude para o ramo dos choques.'],
+         [35, 'Em ambos os ramos, procure e trate as causas reversíveis: os 4 H e os 4 T. A ecografia ajuda, sem alongar as pausas.']] },
+
+/* 10 ------------------------------------------------------------ */
+{ id: 'sav_peri', t: 14, title: 'Bradicardia e taquicardia com pulso', dur: 44,
+  build(svg) {
+    const ttl = mk(svg, 'text', { x: 200, y: 22, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: C.ink }, '');
+    const g0 = mk(svg, 'g', {}), gB = mk(svg, 'g', { opacity: 0 }), gT = mk(svg, 'g', { opacity: 0 }), gS = mk(svg, 'g', { opacity: 0 });
+    const adv = ['Choque', 'Síncope', 'Isquemia miocárdica', 'Insuficiência cardíaca'].map((s, i) => pill(g0, 110 + (i % 2) * 180, 90 + Math.floor(i / 2) * 44, 164, s, C.red));
+    mk(g0, 'text', { x: 200, y: 54, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: C.mut }, 'ABCDE, monitor, acesso IV, ECG de 12 derivações');
+    const ecgB = strip(gB, 'chb', 20, 30, 360, 56, 5000);
+    const stB = [['1', 'Atropina 500 µg (até 3 mg)', C.blue], ['2', 'Isoprenalina ou adrenalina', C.org], ['3', 'Pacing transcutâneo → transvenoso', C.red]]
+      .map(([n, s, c], i) => pill(gB, 200, 112 + i * 32, 300, `${n}. ${s}`, c));
+    const ecgT = strip(gT, 'vt', 20, 30, 360, 56, 3000);
+    const sync = []; for (let i = 0; i < 3; i++) sync.push(mk(gT, 'path', { d: `M${120 + i * 80} 102 l-7 11 h6 l-4 11 l11 -15 h-6 l5 -7z`, fill: C.org, opacity: 0 }));
+    const stT = [pill(gT, 200, 148, 300, 'Cardioversão sincronizada, até 3 tentativas', C.red), pill(gT, 200, 180, 300, 'Falhou: amiodarona 300 mg IV em 10–20 min', C.blue)];
+    const grid = [['QRS estreito regular', 'Valsalva → adenosina 6/12/18 mg', C.blue], ['QRS estreito irregular', 'Controlar a FC · anticoagular', C.grn],
+                  ['QRS largo regular', 'Presumir TV · amiodarona 300 mg', C.red], ['QRS largo irregular', 'FA pré-excitada:|evitar bloqueadores do nó AV', C.org]];
+    const cells = grid.map(([a, b, c], i) => { const e = mk(gS, 'g', { opacity: 0 }); const x = 16 + (i % 2) * 190, y = 38 + Math.floor(i / 2) * 82;
+      mk(e, 'rect', { x, y, width: 178, height: 72, rx: 12, fill: '#fff', stroke: c, 'stroke-width': 2 });
+      mk(e, 'text', { x: x + 89, y: y + 26, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: c }, a);
+      b.split('|').forEach((ln, j, arr) => mk(e, 'text', { x: x + 89, y: y + 50 + (j - (arr.length - 1) / 2) * 13, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 600, fill: C.ink }, ln)); return e; });
+    return t => {
+      const k = t < 6 ? 0 : t < 18 ? 1 : t < 30 ? 2 : 3;
+      ttl.textContent = ['Há sinais adversos?', 'Bradicardia com sinais adversos', 'Taquicardia instável', 'Taquicardia estável: QRS e regularidade'][k];
+      [g0, gB, gT, gS].forEach((g, i) => g.setAttribute('opacity', i === k ? 1 : 0));
+      adv.forEach((e, i) => e.setAttribute('opacity', t >= .6 + i * .6 ? 1 : 0));
+      if (k === 1) { ecgB(Math.min(1, (t - 6) / 4)); stB.forEach((e, i) => e.setAttribute('opacity', t >= 9 + i * 3 ? 1 : 0)); }
+      if (k === 2) { ecgT(Math.min(1, (t - 18) / 3)); sync.forEach((e, i) => e.setAttribute('opacity', t >= 21 + i * 1.2 ? 1 : 0)); stT.forEach((e, i) => e.setAttribute('opacity', t >= 21 + i * 4.5 ? 1 : 0)); }
+      cells.forEach((e, i) => e.setAttribute('opacity', t >= 30.5 + i * 2 ? 1 : 0));
+    };
+  },
+  caps: [[0, 'Com pulso, a primeira pergunta é sempre a mesma: há sinais adversos? Choque, síncope, isquemia miocárdica ou insuficiência cardíaca.'],
+         [6, 'Bradicardia com sinais adversos: atropina 500 µg IV (ERC; a AHA usa 1 mg), repetindo até 3 mg.'],
+         [11, 'Sem resposta: isoprenalina ou adrenalina em perfusão, e pacing transcutâneo como ponte para o transvenoso.'],
+         [14, 'No transplante cardíaco evita-se a atropina, que pode causar bloqueio paradoxal. Pense também em fármacos e hipercaliemia.'],
+         [18, 'Taquicardia instável: cardioversão sincronizada sob sedação, até 3 tentativas. Na FA, a AHA 2025 prefere ≥ 200 J.'],
+         [24, 'Se falhar: amiodarona 300 mg IV em 10–20 min e nova cardioversão. A TV polimórfica desfibrilha-se, sem sincronizar.'],
+         [30, 'Estável: olhe para a largura do QRS e para a regularidade. QRS estreito regular: Valsalva modificada e depois adenosina.'],
+         [36, 'QRS largo regular é TV até prova em contrário. Na FA pré-excitada evite adenosina, digoxina, verapamil, diltiazem e β-bloqueante.']] },
+
+/* 11 ------------------------------------------------------------ */
+{ id: 'sav_rosc', t: 14, title: 'Depois do ROSC: os alvos dos primeiros dias', dur: 38,
+  build(svg) {
+    const ttl = mk(svg, 'text', { x: 200, y: 22, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: C.ink }, 'Cuidados pós-reanimação (ERC-ESICM 2025)');
+    // [rótulo, unidade, min, max, alvo lo, alvo hi, início, valor final]
+    const G = [['SpO₂', '%', 80, 100, 94, 98, 100, 96], ['PaCO₂', 'mmHg', 20, 60, 35, 45, 28, 40], ['PAM', 'mmHg', 40, 110, 65, 110, 52, 78],
+               ['Temperatura', '°C', 35, 40, 35, 37.5, 38.6, 37]];
+    const bars = G.map(([l, u, mn, mx, lo, hi, a, b], i) => {
+      const y = 48 + i * 30, x0 = 104, w = 126, X = v => x0 + (v - mn) / (mx - mn) * w;
+      const g = mk(svg, 'g', { opacity: 0 });
+      mk(g, 'text', { x: 16, y: y + 5, 'font-size': 12, 'font-weight': 800, fill: C.ink }, l);
+      mk(g, 'rect', { x: x0, y: y - 6, width: w, height: 12, rx: 6, fill: '#eceff1' });
+      mk(g, 'rect', { x: X(lo), y: y - 6, width: X(hi) - X(lo), height: 12, rx: 6, fill: '#c8e6c9' });
+      const m = mk(g, 'circle', { cy: y, r: 7, fill: C.red, stroke: '#fff', 'stroke-width': 2 });
+      const v = mk(g, 'text', { x: 238, y: y + 5, 'font-size': 11, 'font-weight': 700, fill: C.mut }, '');
+      return { g, set: f => { const val = lerp(a, b, f); m.setAttribute('cx', X(val)); const ok = val >= lo && val <= hi; m.setAttribute('fill', ok ? C.grn : C.red);
+        v.textContent = `${l === 'Temperatura' ? val.toFixed(1).replace('.', ',') : Math.round(val)} ${u}`; } };
+    });
+    const tgt = ['94–98%', '35–45 mmHg', '> 65 mmHg', '≤ 37,5 °C 36–72 h'].map((s, i) => mk(svg, 'text', { x: 344, y: 53 + i * 30, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: C.grn, opacity: 0 }, s));
+    const late = [['ECG: supra de ST → coronariografia imediata', C.red], ['Convulsões: levetiracetam ou valproato', C.blue], ['Prognóstico multimodal ≥ 72 h', C.org]]
+      .map(([s, c], i) => pill(svg, 200, 162 + i * 0, 340, s, c));
+    return t => {
+      bars.forEach((b, i) => { const s = 1 + i * 5; b.g.setAttribute('opacity', t >= s ? 1 : 0); b.set(ease((t - s - 1) / 2.5)); tgt[i].setAttribute('opacity', t >= s + 3.5 ? 1 : 0); });
+      const k = t < 22 ? -1 : t < 27 ? 0 : t < 32 ? 1 : 2;
+      late.forEach((e, i) => e.setAttribute('opacity', i === k ? 1 : 0));
+      if (t >= 22) late.forEach(e => e.setAttribute('transform', 'translate(0 22)'));
+    };
+  },
+  caps: [[0, 'Depois do ROSC começa outra fase do tratamento: evitar a lesão secundária do cérebro e do coração.'],
+         [1, 'Oxigénio: titular para SpO₂ 94–98%. A hiperóxia mantida também é prejudicial.'],
+         [6, 'Ventilação: normocapnia, com PaCO₂ entre 35 e 45 mmHg.'],
+         [11, 'Circulação: PAM acima de 60–65 mmHg (PAS > 100). Eco e vasopressores se necessário.'],
+         [16, 'Temperatura: nos doentes em coma, prevenir ativamente a febre (≤ 37,5 °C) durante 36–72 h. Sem hipotermia de rotina.'],
+         [22, 'ECG de 12 derivações: com supra de ST, coronariografia imediata; sem supra, só se houver alta probabilidade de oclusão.'],
+         [27, 'Convulsões tratam-se com levetiracetam ou valproato; não se faz profilaxia.'],
+         [32, 'O prognóstico é multimodal e não antes de 72 h. No atleta jovem, investigar a causa: RMC, genética e familiares.']] }
+
 ];
 function play(host, lesson, onEnd) {
   host.innerHTML = `<div class="lesson"><svg viewBox="0 0 400 210" class="lsvg"></svg><div class="cap"></div>
