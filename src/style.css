@@ -173,3 +173,8 @@ table.gt td:empty{display:none}
 table.gt.kv td:first-child{width:34%;background:var(--bg2)}
 a.dl{color:var(--blue);font-weight:700;text-decoration:underline;text-decoration-thickness:1px}
 @media (max-width:600px){table.gt.kv td:first-child{width:auto}}
+/* Atlas de ECG (v3.8) */
+.afil{display:flex;flex-wrap:wrap;gap:6px}
+.afil .chip{border:1.5px solid transparent;cursor:pointer;font-size:13px;padding:6px 12px;min-height:34px}
+.afil .chip.on{border-color:var(--acc);color:var(--acc);background:var(--card)}
+.acard{padding:12px 14px}.acard .media{margin:8px 0}.acard .aph{min-height:90px}

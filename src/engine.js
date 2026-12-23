@@ -77,6 +77,8 @@ const S = {
   vf: () => ({ lead: 'DII', beats: [], base: x => .42 * Math.sin(x / 31) * (.6 + .4 * Math.sin(x / 410)) + .25 * Math.sin(x / 19 + 1.3) + .12 * Math.sin(x / 11 + .4) }),
   peri: () => ({ lead: 'DII', beats: reg(700, D, { r: 1.2, st: .2, prd: .09, tA: .38, tS: 48, qt: 360 }) }),
   stemi: () => ({ lead: 'DIII', beats: reg(900, D, { r: .7, q: .25, st: .38, tA: .5, tS: 50 }) }),
+  flutter: () => ({ lead: 'DII', beats: reg(400, D, { p: 0, r: 1.2, tA: .12 }, 260), tag: 'Flutter típico 2:1 – FC ≈ 150 bpm',
+    base: x => { const ph = (x % 200) / 200; return ph < .75 ? .13 - .38 * ph / .75 : -.25 + .38 * (ph - .75) / .25; } }),
   wpwloss: () => { const a = []; let i = 0; for (let t = 300; t < D - 200; t += 500) { const pre = i++ < 6; a.push({ t, o: pre ? { pr: 95, w: 130, delta: .45, r: 1.1, tA: -.1, qt: 320, tS: 35 } : { pr: 140, r: 1.2, qt: 320, tS: 35 } }); } return { lead: 'DII', beats: a, tag: 'Prova de esforço – FC ≈ 120 bpm', mark: 3220 }; },
 };
 
@@ -234,6 +236,15 @@ const E12 = {
     aVR: { down: .12, prd: -.07 }, V1: { prd: 0 }, V2: { st: .16 }, V3: { st: .2 }, V4: { st: .2 }, V5: { st: .18 }, V6: { st: .14 } } },
   stemi: { rr: 850, tag: 'Atleta masters, 58 anos – dor torácica', l: { DII: { st: .3, tA: .45 }, DIII: { st: .42, q: .25, tA: .5 }, aVF: { st: .36, tA: .48 },
     DI: { down: .12, tA: -.05 }, aVL: { down: .24, tA: -.15 }, V2: { down: .1, st: 0 } } },
+  lbbb: { rr: 950, tag: 'Ciclista de 38 anos, assintomático – QRS ≈ 160 ms', all: { w: 160, qt: 440, tS: 55 },
+    l: { DI: { m: 'lbbb', r: 1.3, tA: -.3, down: .06 }, aVL: { m: 'lbbb', r: .9, tA: -.28, down: .06 }, V5: { m: 'lbbb', r: 1.4, tA: -.38, down: .08 }, V6: { m: 'lbbb', r: 1.3, tA: -.35, down: .07 },
+      DII: { m: 'lbbb', r: .5, tA: -.08 }, DIII: { m: 'pvcN', r: .4, tA: .1 }, aVF: { m: 'pvcN', r: .3, tA: .06 }, aVR: { m: 'pvcN', r: .8, tA: .2, q: 0, s: 0 },
+      V1: { m: 'pvcN', r: 1.3, st: .14, tA: .32 }, V2: { m: 'pvcN', r: 1.7, st: .2, tA: .42 }, V3: { m: 'pvcN', r: 1.3, st: .16, tA: .36 }, V4: { m: 'lbbb', r: .8, tA: -.1 } } },
+  brug: { rr: 950, tag: 'V1–V2 no 2.º espaço intercostal – judoca de 25 anos', l: { V1: { m: 'brug', w: 110, conv: .7, tA: -.42, tS: 46 }, V2: { m: 'brug', w: 110, conv: .85, tA: -.45, tS: 46 }, V3: { j: .08, st: .06 } } },
+  wpw: { rr: 950, tag: 'Nadador de 16 anos, assintomático – PR ≈ 95 ms', all: { pr: 95, w: 135, delta: .42, tA: -.1 },
+    l: { aVR: { delta: -.25, tA: .15 }, V1: { delta: .15, tA: .05 }, DIII: { delta: .1 }, V2: { delta: .3, tA: .1 } } },
+  arvc: { rr: 900, tag: 'Futebolista de 22 anos com palpitações', l: { V1: { w: 110, eps: .16, tA: -.3 }, V2: { w: 108, eps: .1, tA: -.36, st: 0 }, V3: { tA: -.3, st: 0 }, V4: { tA: -.18 }, DI: { r: .5 }, DII: { r: .7 }, aVF: { r: .5 } } },
+  lqt: { rr: 1000, tag: 'Nadadora de 16 anos – QTc ≈ 560 ms', all: { qt: 560, tS: 68 } },
 };
 function ecg12(key) {
   const P = E12[key], cols = [['DI', 'DII', 'DIII'], ['aVR', 'aVL', 'aVF'], ['V1', 'V2', 'V3'], ['V4', 'V5', 'V6']];

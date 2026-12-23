@@ -1,5 +1,14 @@
 # Novidades
 
+## 3.8.0 – dezembro de 2026
+- **Diretrizes novas**: consenso **EAPC 2025 sobre achados anormais do ECG em atletas** (Finocchiaro, Zorzi, Sharma, D'Ascenzi et al., Eur Heart J 2026;47:152–169), **consenso FIFA 2026** sobre rastreio cardíaco e plano de emergência no futebol profissional adulto e **declaração ACC/AHA 2026 sobre o atleta tático** (Dineen et al.). Também os registos RACER de PCR em corridas.
+- **+56 questões (total: 595, 119 com imagem)**, incluindo **5 casos clínicos por fases** (27 no total): futebolista profissional (rastreio FIFA e plano de emergência), maratonista com PR cada vez mais longo, bombeiro de 48 anos com dor torácica (atleta tático), ciclista com BCRE no rastreio e triatleta com flutter auricular.
+- Temas reforçados: fisiologia (+6), morte súbita (+5), rastreio (+5), ECG (+8), extrassístoles (+3), miocardiopatias (+6), canalopatias (+4), miocardite/pericardite (+3), coronárias (+6), congénitas (+2), emergência (+1) e eletrofisiologia (+7).
+- **Novos ECG de 12 derivações**: BCRE, Brugada tipo 1 em derivações altas, pré-excitação (WPW), cardiomiopatia arritmogénica do VD e QT longo. Novo traçado de **flutter auricular 2:1**.
+- **Novo Atlas de ECG** (botão 🗃️ no ecrã inicial): os 50 traçados da app com nome, semáforo IC25 e atitude, com filtros (verde, amarelo, vermelho, 12 derivações, extrassístoles). Os traçados desenham-se à medida que se desliza, para poupar memória.
+- Correção: a medalha *Explorador* passa a contar os 14 temas.
+- As questões novas são acrescentadas no fim do banco, por isso o progresso guardado mantém-se.
+
 ## 3.7.0 – dezembro de 2026
 - **💊 Fármacos**: 86 fichas em 23 famílias, com pesquisa e filtro por família. Cada ficha tem família, mecanismo de ação, semivida, eliminação, dose habitual de adulto, uso por doença e combinações, complicações, particularidades, associações a evitar, contraindicações e monitorização.
 - **🫀 Doenças cardíacas**: 25 doenças (coronárias, IC e miocárdio, arritmias, valvulopatias e endocardite, vascular e pulmonar, pericárdio e doenças frequentes em África: cardiopatia reumática e endomiocardiofibrose). Cada uma tem definição, causas, clínica, diagnóstico, estratificação, **tratamento por fases** com ligação direta à ficha de cada fármaco, complicações e orientação para o desporto.

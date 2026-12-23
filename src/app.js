@@ -17,6 +17,9 @@ const GUIDE = [
   ['ERC – Diretrizes de ressuscitação', 'Resuscitation, 2025', 'SBV, DAE, SAV e cuidados pós-reanimação'],
   ['AHA – Diretrizes de RCP e cuidados cardiovasculares de emergência', 'Circulation, 2025', 'SAV, bradicardia e taquicardia (tema 14)'],
   ['ESC – Insuficiência cardíaca', 'Eur Heart J, 2026', 'FEVE < 50% vs ≥ 50%, terapêutica fundacional, ARM qualquer FEVE'],
+  ['EAPC – Achados anormais do ECG em atletas', 'Finocchiaro, Zorzi, Sharma, D\'Ascenzi et al. – Eur Heart J, 2026 (47:152)', 'Avaliação de TWI, BCRE, BCRD, PR longo, baixa voltagem, EV, QT longo e Brugada'],
+  ['FIFA – Rastreio cardíaco e plano de emergência no futebol profissional adulto', 'Consenso FIFA, 2026', 'História, exame e ECG; DAE em todos os treinos e jogos'],
+  ['ACC/AHA – Cuidados ao atleta tático com doença CV', 'Dineen et al., 2026', 'Militares, bombeiros e forças de segurança; Gestão Clínica Tática'],
   ['5.ª Definição Universal de Enfarte do Miocárdio', 'ESC/ACC/AHA/WHF, 2026', 'Enfarte primário, secundário e de procedimento'],
   ['ESC – Síndromes coronárias agudas', '2023', 'Antiagregação, reperfusão, prevenção secundária'],
   ['ESC – Síndromes coronárias crónicas', '2024', 'Antianginosos, colquicina'],
@@ -37,6 +40,7 @@ const GUIDE = [
   ['Manual de Cardiologia Desportiva do COI', 'Wilson, Drezner, Sharma (eds.)', 'Base de todos os temas'],
 ];
 const CHANGELOG = [
+  ['3.8.0', 'Consenso EAPC 2025 sobre achados anormais do ECG em atletas, consenso FIFA 2026 (futebol profissional) e declaração ACC/AHA 2026 sobre o atleta tático. +56 questões (total: 595) e 5 casos clínicos novos (27). Novos ECG de 12 derivações (BCRE, Brugada, WPW, CAVD, QT longo) e traçado de flutter. Novo Atlas de ECG com todos os traçados e filtro por semáforo.'],
   ['3.7.0', 'Dois botões novos: Fármacos (86 fichas com família, mecanismo, semivida, eliminação, dose, uso por doença, complicações e associações a evitar) e Doenças cardíacas (25 doenças com diagnóstico, tratamento por fases ligado às fichas, complicações e desporto).'],
   ['3.6.1', 'Três lições animadas de SAV: algoritmo da paragem cardíaca, bradicardia e taquicardia com pulso, e cuidados após o ROSC. Também acessíveis no guia SAV e fármacos.'],
   ['3.6.0', 'Nova secção SAV e fármacos: algoritmos ERC/AHA 2025 por fases, doses de urgência e combinações das diretrizes por doença. Novo tema 14 com 56 questões e 3 casos. Revisão de todos os temas e do Quiz Harrison com as diretrizes ESC 2024–2026 (IC 2026, 5.ª Definição de EAM, valvulopatias 2025).'],
@@ -58,7 +62,7 @@ const BADGES = [
   ['streak7', '🌋', 'Imparável', '7 dias seguidos', s => s.streak >= 7],
   ['exam8', '🎓', 'Aprovado com distinção', 'Exame simulado ≥ 8/10', s => s.bestExam >= 8],
   ['perfect', '⭐', 'Perfeito', 'Uma sessão com 10/10', s => s.perfect],
-  ['allthemes', '🗺️', 'Explorador', 'Responder em todos os 13 temas', s => Object.keys(s.th).length >= 13],
+  ['allthemes', '🗺️', 'Explorador', 'Responder em todos os ' + Object.keys(THEMES).length + ' temas', s => Object.keys(s.th).length >= Object.keys(THEMES).length],
   ['lessons', '🎬', 'Cinéfilo', 'Ver todas as lições', s => (s.lessons || []).length >= LESSONS.list.length],
 ];
 const LEVELS = ['Estagiário', 'Interno', 'Interno sénior', 'Especialista', 'Cardiologista desportivo', 'Consultor', 'Mestre do ECG', 'Lenda do Desporto'];
@@ -131,16 +135,18 @@ function home() {
     <button class="tile t-crim" data-m="doen"><span class="ic">🫀</span><b>Doenças cardíacas</b><small>diagnóstico e tratamento por fases</small></button>
     <button class="tile t-green" data-m="themes"><span class="ic">🗂️</span><b>Por tema</b><small>${Object.keys(THEMES).length} temas</small></button>
     <button class="tile t-orange" data-m="review"><span class="ic">🔁</span><b>Rever erros</b><small>${QS.filter(q => S.box[q.id] && S.box[q.id].b === 0).length} por rever</small></button>
+    <button class="tile t-blue" data-m="atlasecg"><span class="ic">🗃️</span><b>Atlas de ECG</b><small>${(BANK.atlas || []).length} traçados com semáforo IC25</small></button>
     <button class="tile t-teal" data-m="lessons"><span class="ic">🎬</span><b>Lições animadas</b><small>${LESSONS.list.length} vídeos com legendas</small></button>
     <button class="tile big t-blue" data-m="atlas"><span class="ic">🫀</span><b>Atlas 3D do coração</b><small>anatomia real · câmaras, válvulas e coronárias · quiz de localização</small></button>
     <button class="tile t-grey" data-m="harrison"><span class="ic">📚</span><b>Quiz Harrison</b><small>cardiologia geral (v2)</small></button>
   </div>
-  <p class="small" style="text-align:center;margin-top:16px">${QS.length} questões · v${VERSION} · atualizado com IC25, HRS 2024, AHA/ACC 2025, EAPC/AEPC 2026, ERC/AHA 2025 e ESC 2026</p>`;
+  <p class="small" style="text-align:center;margin-top:16px">${QS.length} questões · v${VERSION} · atualizado com IC25, EAPC 2025–2026, HRS 2024, AHA/ACC 2025–2026, FIFA 2026, ERC/AHA 2025 e ESC 2026</p>`;
   requestAnimationFrame(() => { const x = app.querySelector('.xp i'); if (x) x.style.width = x.dataset.w + '%'; });
   app.querySelectorAll('.tile').forEach(t => t.onclick = () => {
     const m = t.dataset.m;
     if (m === 'themes') return themesView();
     if (m === 'cases') return casesView();
+    if (m === 'atlasecg') return ecgAtlas('all');
     if (m === 'sav') return savView();
     if (m === 'farm') { route = 'farm'; drawNav(); return FARM.view(app, () => nav('home')); }
     if (m === 'doen') { route = 'doen'; drawNav(); return DOEN.view(app, () => nav('home')); }
@@ -194,6 +200,25 @@ function casesView() {
       return `<button class="card" data-c="${c.id}" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px"><span style="font-size:28px">${ICON[c.t]}</span><span style="flex:1"><b>${c.title}</b><div class="small">${THEMES[c.t]} · ${c.steps.length} passos ${done === c.steps.length ? '· ✔ resolvido' : ''}</div></span>▶</button>`; }).join('');
   $('#bk').onclick = () => nav('home');
   app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => start('case', b.dataset.c));
+}
+/* ---------- Atlas de ECG (v3.8): biblioteca de traçados para estudo livre ---------- */
+const ACAT = { v: ['Verde', 'var(--ok)'], a: ['Amarelo', 'var(--yel)'], r: ['Vermelho / anormal', 'var(--ko)'], '': ['Sem classificação', 'var(--mut)'] };
+const AFIL = [['all', 'Todos'], ['v', '🟢 Verde'], ['a', '🟡 Amarelo'], ['r', '🔴 Vermelho'], ['12', '12 derivações'], ['ev', 'Extrassístoles']];
+function ecgAtlas(f) {
+  route = 'atlasecg'; drawNav();
+  const items = (BANK.atlas || []).filter(x => f === 'all' || x.c === f || x.g === f);
+  app.innerHTML = `<div class="row" style="margin-bottom:8px"><button class="ghost" id="bk">← Voltar</button><h2 style="margin:0">Atlas de ECG</h2></div>
+  <p class="sub" style="margin-bottom:8px">Todos os traçados da app, com a classificação IC25 e a atitude. Toque num traçado para o ampliar.</p>
+  <div class="afil" role="group" aria-label="Filtrar traçados">${AFIL.map(([k, n]) => `<button class="chip${k === f ? ' on' : ''}" data-f="${k}" aria-pressed="${k === f}">${n}</button>`).join('')}</div>
+  <p class="small" style="margin:6px 0 10px">${items.length} traçados</p>
+  ${items.map((x, i) => `<div class="card acard"><div class="row"><b style="flex:1">${x.n}</b><span class="chip" style="color:#fff;background:${ACAT[x.c][1]}">${ACAT[x.c][0]}</span></div>
+    <div class="media" role="button" tabindex="0" aria-label="Ampliar: ${x.n}" data-i="${i}"><div class="aph"></div></div><p class="small">${x.e}</p></div>`).join('')}`;
+  $('#bk').onclick = () => nav('home');
+  app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { ecgAtlas(b.dataset.f); window.scrollTo(0, 0); });
+  const draw = el => { if (el.dataset.done) return; el.dataset.done = 1; el.innerHTML = GFX.render(items[+el.dataset.i].k) + '<span class="zhint" aria-hidden="true">🔍 ampliar</span>'; };
+  const ms = app.querySelectorAll('.acard .media');
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { draw(e.target); io.unobserve(e.target); } }), { rootMargin: '400px' }); ms.forEach(m => io.observe(m)); }
+  else ms.forEach(draw);
 }
 function tickTimer() {
   const el = $('#tm'); if (!el || !Z) return;
