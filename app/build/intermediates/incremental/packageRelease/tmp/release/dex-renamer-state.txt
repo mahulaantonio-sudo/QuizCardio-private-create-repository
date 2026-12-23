@@ -1,0 +1,4 @@
+#Wed Dec 23 21:30:40 UTC 2026
+base.0=/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/build/intermediates/dex/release/mergeDexRelease/classes.dex
+renamed.0=classes.dex
+path.0=classes.dex

@@ -1,0 +1,72 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="pt.mahula.quizcardio"
+4    android:versionCode="13"
+5    android:versionName="3.8.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+11-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:3:5-76
+11-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:3:22-74
+12    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+12-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:4:5-80
+12-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:4:22-78
+13
+14    <application
+14-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:5:5-22:19
+15        android:allowBackup="true"
+15-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:9:9-35
+16        android:extractNativeLibs="false"
+17        android:icon="@mipmap/ic_launcher"
+17-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:7:9-43
+18        android:label="CardioSport"
+18-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:6:9-36
+19        android:roundIcon="@mipmap/ic_launcher"
+19-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:8:9-48
+20        android:theme="@android:style/Theme.Material.Light.NoActionBar" >
+20-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:10:9-72
+21        <activity
+21-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:11:9-17:20
+22            android:name="pt.mahula.quizcardio.MainActivity"
+22-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:11:19-47
+23            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+23-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:12:13-81
+24            android:exported="true" >
+24-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:11:48-71
+25            <intent-filter>
+25-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:13:13-16:29
+26                <action android:name="android.intent.action.MAIN" />
+26-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:14:17-68
+26-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:14:25-66
+27
+28                <category android:name="android.intent.category.LAUNCHER" />
+28-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:15:17-76
+28-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:15:27-74
+29            </intent-filter>
+30        </activity>
+31
+32        <receiver
+32-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:18:9-78
+33            android:name="pt.mahula.quizcardio.ReminderReceiver"
+33-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:18:19-51
+34            android:exported="false" />
+34-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:18:52-76
+35        <receiver
+35-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:19:9-21:20
+36            android:name="pt.mahula.quizcardio.BootReceiver"
+36-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:19:19-47
+37            android:exported="true" >
+37-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:19:48-71
+38            <intent-filter>
+38-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:20:13-105
+39                <action android:name="android.intent.action.BOOT_COMPLETED" />
+39-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:20:28-89
+39-->/home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/AndroidManifest.xml:20:36-87
+40            </intent-filter>
+41        </receiver>
+42    </application>
+43
+44</manifest>
