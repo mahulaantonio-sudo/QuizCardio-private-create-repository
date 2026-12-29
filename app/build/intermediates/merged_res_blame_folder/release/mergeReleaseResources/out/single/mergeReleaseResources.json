@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "pt.mahula.quizcardio.app-release-4:/drawable_ic_heart.xml.flat",
+        "source": "pt.mahula.quizcardio.app-main-5:/drawable/ic_heart.xml"
+    },
+    {
+        "merged": "pt.mahula.quizcardio.app-release-4:/drawable_ic_fg.xml.flat",
+        "source": "pt.mahula.quizcardio.app-main-5:/drawable/ic_fg.xml"
+    },
+    {
+        "merged": "pt.mahula.quizcardio.app-release-4:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "pt.mahula.quizcardio.app-main-5:/mipmap-anydpi-v26/ic_launcher.xml"
+    }
+]

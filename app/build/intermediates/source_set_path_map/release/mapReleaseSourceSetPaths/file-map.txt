@@ -1,0 +1,7 @@
+pt.mahula.quizcardio.app-pngs-0 /home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/build/generated/res/pngs/release
+pt.mahula.quizcardio.app-resValues-1 /home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/build/generated/res/resValues/release
+pt.mahula.quizcardio.app-packageReleaseResources-2 /home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/build/intermediates/incremental/release/packageReleaseResources/merged.dir
+pt.mahula.quizcardio.app-packageReleaseResources-3 /home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/build/intermediates/incremental/release/packageReleaseResources/stripped.dir
+pt.mahula.quizcardio.app-release-4 /home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/build/intermediates/merged_res/release/mergeReleaseResources
+pt.mahula.quizcardio.app-main-5 /home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/main/res
+pt.mahula.quizcardio.app-release-6 /home/runner/work/QuizCardio-private-create-repository/QuizCardio-private-create-repository/app/src/release/res
