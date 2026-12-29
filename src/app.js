@@ -16,7 +16,7 @@ const GUIDE = [
   ['ESC – Desporto com cardiopatia congénita (adolescentes e adultos)', 'Budts et al. – Eur Heart J, 2020', 'Avaliação individualizada a partir dos 16 anos'],
   ['ACC/AHA – Cardiopatia congénita no adulto', 'Gurvitz et al. – JACC/Circulation, 2025', 'Substitui a versão de 2018'],
   ['ISHLT – Insuficiência cardíaca pediátrica', '2025 (primeira revisão desde 2014)', 'ARNI e iSGLT2 em crianças selecionadas'],
-  ['Critérios Internacionais de ECG em atletas (IC25)', 'Drezner, Sharma, Papadakis et al. – BJSM, 2026', 'ECG do atleta, semáforo verde/amarelo/vermelho'],
+  ['Critérios Internacionais de ECG em atletas (IC25)', 'Drezner JA et al. – BJSM 2026;60:1690–1715', 'ECG do atleta, semáforo verde/amarelo/vermelho (regras de 2026)'],
   ['EAPC/AEPC – Avaliação cardíaca de atletas pediátricos (< 16 anos)', 'Pieles, Cavarretta et al. – Eur Heart J, 2026', 'Rastreio, ECG e eco pediátricos, z-scores'],
   ['ERC – Diretrizes de ressuscitação', 'Resuscitation, 2025', 'SBV, DAE, SAV e cuidados pós-reanimação'],
   ['AHA – Diretrizes de RCP e cuidados cardiovasculares de emergência', 'Circulation, 2025', 'SAV, bradicardia e taquicardia (tema 14)'],
@@ -44,6 +44,7 @@ const GUIDE = [
   ['Manual de Cardiologia Desportiva do COI', 'Wilson, Drezner, Sharma (eds.)', 'Base de todos os temas'],
 ];
 const CHANGELOG = [
+  ['3.10.0', 'IC25 atualizado segundo o consenso BJSM 2026 (Drezner et al.): aumento auricular passa a verde, desvio do eixo isolado amarelo, BCRD com TWI até V4 vermelho, onda épsilon e fragmentação fora dos critérios, V1 excluída das Q patológicas, TWI feminina até V4 investigada, IMC ≥ 30 com cautela, regra dos 50% dos batimentos, WPW no atleta com menos de 18 anos com estudo eletrofisiológico. +14 questões de ECG. Total: 667 questões.'],
   ['3.9.0', 'Novo tema 15: cardiologia pediátrica e congénita (59 itens), com 4 casos clínicos pediátricos por fases. Diretrizes atualizadas: Kawasaki AHA 2024, cardiopatia congénita no adulto ACC/AHA 2025, IC pediátrica ISHLT 2025, desporto com cardiopatia congénita ESC 2020 e rastreio da tensão arterial desde os 3 anos (ACC/AHA 2026).'],
   ['3.8.0', 'Consenso EAPC 2025 sobre achados anormais do ECG em atletas, consenso FIFA 2026 (futebol profissional) e declaração ACC/AHA 2026 sobre o atleta tático. +56 questões (total: 595) e 5 casos clínicos novos (27). Novos ECG de 12 derivações (BCRE, Brugada, WPW, CAVD, QT longo) e traçado de flutter. Novo Atlas de ECG com todos os traçados e filtro por semáforo.'],
   ['3.7.0', 'Dois botões novos: Fármacos (86 fichas com família, mecanismo, semivida, eliminação, dose, uso por doença, complicações e associações a evitar) e Doenças cardíacas (25 doenças com diagnóstico, tratamento por fases ligado às fichas, complicações e desporto).'],

@@ -191,25 +191,25 @@ Q(T, IC25, "Segundo o IC25, a inversão da onda T em V1–V3 numa atleta do sexo
   "Esta é uma das novidades do IC25. Em atletas com menos de 16 anos, a TWI V1–V3 (padrão juvenil) continua a ser verde.", 2)
 Q(T, IC25, "O padrão de repolarização precoce anterior (TWI em V1–V4 precedida de elevação do ponto J/ST convexa) é, no IC25:",
   "Verde, e foi renomeado para deixar de ser um critério baseado na raça", ["Vermelho em todos os atletas", "Amarelo apenas em atletas brancos", "Diagnóstico de CAVD"],
-  "Em 2017 chamava-se 'padrão de repolarização do atleta negro'. Dados de 6177 atletas mostraram que surge em várias etnias e não se associou a morte súbita em 10 anos.", 2)
+  "Em 2017 chamava-se 'padrão de repolarização do atleta negro'. Dados de 6177 atletas norte-americanos (seguimento de 6,4 anos) mostraram que surge em várias etnias, sem miocardiopatia nem eventos adversos.", 2)
 Q(T, IC25, "Uma única extrassístole ventricular com eixo inferior num ECG de repouso é classificada no IC25 como:",
   "Amarelo", ["Verde", "Vermelho", "Irrelevante se o atleta for de endurance"],
   "Eixo inferior sugere origem no trato de saída (geralmente benigna). Eixo não-inferior, acoplamento curto (≤ 350 ms) ou ≥ 2 EV de qualquer morfologia são vermelho.", 2)
 Q(T, IC25, "Segundo o IC25, uma EV é considerada de 'acoplamento curto' (vermelho) quando o intervalo desde o início do QRS anterior é:",
   "≤ 350 ms", ["≤ 600 ms", "≤ 1000 ms", "≥ 500 ms"],
-  "As EV de acoplamento curto podem cair na onda T (R sobre T) e desencadear FV idiopática, sobretudo se tiverem origem no sistema de Purkinje.", 3)
+  "As EV de acoplamento curto começam perto do pico da onda T anterior (R sobre T) e podem desencadear FV idiopática.", 3)
 Q(T, IC25, "No IC25, o bloqueio completo de ramo direito com QRS < 140 ms é:",
   "Verde – sem avaliação adicional", ["Vermelho", "Amarelo obrigatório", "Critério de Brugada"],
-  "O BCRD com QRS ≥ 140 ms passa a vermelho. Em 2017 o BCRD era 'borderline'.", 2)
+  "O BCRD com QRS ≥ 140 ms passa a vermelho, e o BCRD de 120–139 ms com TWI até V4 também é anormal. Em 2017 o BCRD era 'borderline'.", 2)
 Q(T, IC25, "Qual destes achados é 'vermelho' (avaliação adicional) segundo o IC25?",
   "Inversão de T em DI, aVL e V5–V6", ["Repolarização precoce inferolateral", "BAV de 1.º grau com PR de 240 ms", "Critério de voltagem isolado para HVE"],
   "A TWI lateral associa-se a miocardiopatias. Exige eco e RMC com gadolínio, mesmo com eco normal, e seguimento seriado.")
 Q(T, IC17 + " / " + IC25, "Num atleta com inversão de T lateral e ecocardiograma normal, o passo seguinte recomendado é:",
   "RMC com realce tardio de gadolínio", ["Alta sem seguimento", "Repetir ECG só daqui a 5 anos", "Iniciar beta-bloqueante"],
   "A TWI lateral pode preceder em anos o fenótipo de miocardiopatia. A RMC deteta hipertrofia apical, fibrose ou cicatriz que o eco pode falhar. Se for normal, manter seguimento.", 2)
-Q(T, IC17, "Definição de onda Q patológica no ECG do atleta:",
-  "Q/R ≥ 0,25 ou duração ≥ 40 ms em ≥ 2 derivações contíguas (excluindo III e aVR)", ["Qualquer onda Q em DIII", "Onda Q ≥ 1 mm em aVR", "Q/R ≥ 0,05 numa derivação"],
-  "Ondas Q isoladas em DIII e aVR são normais. Q patológicas sugerem miocardiopatia ou enfarte prévio. Atenção à pré-excitação, que pode simular Q.", 2)
+Q(T, IC25, "Definição de onda Q patológica no ECG do atleta segundo o IC25:",
+  "Q/R ≥ 0,25 ou duração ≥ 40 ms em ≥ 2 derivações contíguas (excluindo aVR, III e V1)", ["Qualquer onda Q em DIII", "Onda Q ≥ 1 mm em aVR", "Q/R ≥ 0,05 numa derivação"],
+  "Ondas Q isoladas em DIII e aVR são normais, e no IC25 a V1 saiu da definição: as Q pseudo-septais em V1–V2 não são patológicas. Q patológicas sugerem miocardiopatia ou enfarte prévio. Atenção à pré-excitação, que pode simular Q.", 2)
 Q(T, IC17, "Qual é o limiar de QTc (Bazett) considerado anormal num atleta do sexo masculino?",
   "≥ 470 ms", ["≥ 400 ms", "≥ 440 ms", "≥ 520 ms"],
   "≥ 470 ms em homens e ≥ 480 ms em mulheres. Um QTc ≥ 500 ms é fortemente sugestivo de SQTL. Medir com FC entre 60 e 90 bpm, porque a fórmula de Bazett erra nos extremos.", 2)
@@ -231,9 +231,9 @@ Q(T, IC17, "Num atleta com Mobitz I em repouso, o que é esperado durante a prov
 Q(T, IC17, "O padrão de Brugada tipo 1 no ECG caracteriza-se por:",
   "Elevação do ST ≥ 2 mm em 'coved' (convexa) seguida de T negativa em V1–V2", ["Elevação do ST em sela com T positiva", "Depressão do ST difusa", "Onda delta com PR curto"],
   "O tipo 1 é diagnóstico. Registar V1–V2 no 2.º e 3.º espaços intercostais aumenta a deteção. O padrão em sela (tipo 2) não é diagnóstico.", 2)
-Q(T, IC17, "A onda épsilon (pequena deflexão após o QRS em V1–V3) é característica de:",
-  "Cardiomiopatia arritmogénica do VD", ["Hipotermia", "Hipercaliémia", "Miocardiopatia hipertrófica apical"],
-  "Traduz ativação tardia do VD por fibrose ou adiposidade. É critério diagnóstico de CAVD.")
+Q(T, IC25, "Segundo o IC25 (2026), a onda épsilon:",
+  "Deixou de ser critério de classificação por ter grande variabilidade entre observadores", ["É critério maior de CAVD no IC25", "Continua a ser vermelha em qualquer atleta", "Foi substituída pela fragmentação do QRS como critério"],
+  "Traduz ativação tardia do VD e surge em fases avançadas de CAVD. No IC25 não é usada como critério isolado.", 2)
 Q(T, IC17, "A baixa voltagem do QRS nas derivações dos membros (< 0,5 mV em todas) num atleta deve sugerir:",
   "Possível miocardiopatia (ex.: CAVD com envolvimento do VE ou NILVS)", ["Hipertrofia fisiológica", "Bradicardia vagal", "Pré-excitação"],
   "O atleta tem tipicamente voltagens altas. O IC25 coloca a baixa voltagem no nível amarelo e Zorzi 2023 considera-a sinal de alerta em atletas com EV.", 2)
@@ -248,13 +248,13 @@ Q(T, IC17, "Critério de voltagem isolado de HVE (Sokolow-Lyon) num atleta, sem 
   "As voltagens altas isoladas são um achado frequente no atleta. A MCH raramente causa só voltagem aumentada: costuma ter TWI, depressão de ST ou ondas Q.")
 Q(T, IC17, "Inversão da onda T em V1–V3 numa atleta de 14 anos, com o resto do ECG normal:",
   "Padrão juvenil normal (< 16 anos)", ["Diagnóstico de CAVD", "Indicação para RMC obrigatória", "Brugada tipo 2"],
-  "O padrão juvenil persiste até ao fim da puberdade. Depois dos 16 anos, a TWI anterior além de V2 deixa de ser verde.")
+  "O padrão juvenil persiste até ao fim da puberdade. Depois dos 16 anos, a TWI em V1–V3 passa a ser avaliada pelos critérios de adulto: amarela nas atletas femininas.")
 Q(T, IC25, "Segundo o IC25, quando há dois ou mais achados amarelos no mesmo ECG, a conduta é:",
   "Avaliação adicional", ["Ignorar, porque cada um isolado é benigno", "Desqualificação imediata", "Repetir o ECG só daqui a 2 anos"],
   "Achados amarelos combinados aumentam a probabilidade de doença, tal como acontecia com dois achados borderline nos critérios de 2017.", 2)
 Q(T, IC25, "Segundo os autores do IC25, quantas EV de qualquer morfologia num ECG de repouso justificam avaliação adicional (vermelho)?",
   "2 ou mais", ["10 ou mais", "Só ≥ 30/hora no Holter", "Nunca justificam"],
-  "Em 2017 o limite era ≥ 2 EV num traçado de 10 s. O IC25 acrescenta que até uma única EV é vermelha se tiver eixo não-inferior ou acoplamento curto.", 2)
+  "Em 2017 o limite era ≥ 2 EV no traçado. O IC25 acrescenta que até uma única EV é vermelha se tiver eixo não-inferior ou acoplamento curto.", 2)
 
 # ---------------------------------------------------------------- 5. Extrassístoles e arritmias ventriculares (Zorzi 2023)
 T = 5

@@ -1,9 +1,9 @@
 # CardioSport – Quiz de Cardiologia Desportiva (Android)
 
-Versão 3.9.0. App de estudo de cardiologia desportiva, atualizada segundo as diretrizes internacionais em vigor (dezembro de 2026). Funciona sem internet.
+Versão 3.10.0. App de estudo de cardiologia desportiva, atualizada segundo as diretrizes internacionais em vigor (dezembro de 2026). Funciona sem internet.
 
 ## O que tem
-- **654 questões em 15 temas** (119 com imagem), incluindo **31 casos clínicos por fases** (27 de desporto e 4 de cardiologia pediátrica) (ECG de 12 derivações e traçados do atleta, painéis de extrassístoles em 4 derivações, esquemas de eco, RMC, angio-TC e DAE). Toque numa imagem para a ampliar.
+- **667 questões em 15 temas** (118 com imagem), incluindo **31 casos clínicos por fases** (27 de desporto e 4 de cardiologia pediátrica) (ECG de 12 derivações e traçados do atleta, painéis de extrassístoles em 4 derivações, esquemas de eco, RMC, angio-TC e DAE). Toque numa imagem para a ampliar.
 - **Modos**: casos clínicos, treino diário (20 questões com repetição espaçada), desafio ECG, exame simulado (40 questões em 50 min), por tema e revisão de erros.
 - **Atlas de ECG** (v3.8): os 50 traçados da app com semáforo IC25 e atitude, com filtros.
 - **Guia SAV e fármacos**, **fichas de 86 fármacos** e **25 doenças cardíacas** com tratamento por fases.
@@ -60,6 +60,7 @@ tools/
   bank_v36.py         tema 14: SAV e farmacologia cardiovascular (v3.6)
   bank_v38.py         EAPC 2025 (ECG anormal), FIFA 2026, atleta tático e 5 casos (v3.8)
   bank_pediatria.py   cardiologia pediátrica e congénita, 4 casos pediátricos (v3.9)
+  bank_ic26.py        regras do IC25 de 2026 (BJSM) para o semáforo do ECG (v3.10)
   bank_hrs2024.py     questões dos artigos Heart Rhythm 2024 (v3.1)
   bank_imagens.py     questões com imagem (geradas a partir das bibliotecas gráficas)
   build.py            junta tudo em app/src/main/assets/index.html

@@ -1,5 +1,9 @@
 # Novidades
 
+## 3.10.0 – dezembro de 2026
+- **IC25 atualizado segundo o consenso BJSM 2026** (Drezner et al., 2026;60:1690–1715): aumento auricular isolado passa a verde; desvio do eixo isolado é amarelo; BCRD com TWI até V4 é vermelho; a onda épsilon e a fragmentação do QRS deixam de ser critérios; V1 sai da definição de Q patológica; TWI feminina que atinge V4 é investigada; IMC ≥ 30 com cautela na baixa voltagem; regra dos 50% dos batimentos; WPW no atleta com menos de 18 anos com estudo eletrofisiológico.
+- **+14 questões de ECG** (total 667) e correção de 6 explicações que seguiam o IC17 ou o documento de 2025.
+
 ## 3.9.0 – dezembro de 2026
 - **Novo tema 15: Cardiologia pediátrica e congénita** (59 itens): embriologia e adaptação neonatal, sopros inocentes, ECG e síncope na criança, taquicardia supraventricular (PALS 2020), CIA, CIV, canal arterial, canal AV, coartação, Fallot, TGA e atresia tricúspide.
 - **4 casos clínicos pediátricos por fases**: canal arterial num prematuro, Kawasaki com z-score elevado, crise hipóxica em Fallot e coartação reparada num atleta adolescente.

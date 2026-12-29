@@ -72,7 +72,7 @@ const L = [
     };
   },
   caps: [[0, 'Verde: achados do treino que não precisam de mais exames, como a repolarização precoce e as voltagens altas isoladas.'],
-         [6, 'Também verde: bradicardia ≥ 30 bpm, BAV de 1.º grau com PR < 400 ms, Mobitz I e BCRD < 140 ms.'],
+         [6, 'Também verde: bradicardia ≥ 30 bpm, BAV de 1.º grau com PR < 400 ms, Mobitz I, BCRD < 140 ms e aumento auricular isolado.'],
          [12, 'Amarelo, novo no IC25: TWI em V1–V3 numa atleta com ≥ 16 anos, TWI inferior, baixa voltagem e desvio do eixo.'],
          [18, 'Uma única EV com eixo inferior é amarela. Dois ou mais achados amarelos levam a avaliação.'],
          [24, 'Vermelho: TWI lateral, depressão de ST, Q patológicas, BCRE, pré-excitação, QT longo, Brugada tipo 1 e BAV avançado.'],

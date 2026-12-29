@@ -1,6 +1,6 @@
 # Diretrizes seguidas e plano de atualização
 
-## Em vigor na versão 3.9.0
+## Em vigor na versão 3.10.0
 | Documento | Ano | Usado em |
 |---|---|---|
 | Critérios Internacionais de ECG em atletas (IC25), Drezner et al., BJSM | 2025 (publ. 2026) | Tema 4 e questões de ECG |
@@ -49,6 +49,7 @@
 | 3.6 | ✔ Secção SAV e fármacos, tema 14 (56 questões + 3 casos), revisão de todos os temas e do Quiz Harrison com ESC 2024–2026 (539 + 263 questões) |
 | 3.7 | ✔ Fichas de 86 fármacos e 25 doenças cardíacas com tratamento por fases |
 | 3.8 | ✔ EAPC 2025 (ECG anormal), FIFA 2026, atleta tático, 5 casos, 5 ECG de 12 derivações novos, Atlas de ECG (595 questões) |
+| 3.10 | ✔ IC25 segundo o consenso BJSM 2026 (Drezner et al.): classificações corrigidas (épsilon, Q em V1, WPW no esforço, aumento auricular, eixo) e 14 questões novas (667 questões) |
 | 3.9 | ✔ Tema 15 de cardiologia pediátrica e congénita (livro de Ronderos Dumit, atualizado com AHA 2024, ACC/AHA 2025, ISHLT 2025, ESC 2020 e ACC/AHA 2026), 4 casos pediátricos (654 questões) |
 | seguintes | Atualização semanal automática: +questões e casos, mais ECG de 12 derivações, correções e novas diretrizes até > 1000 |
 | Sempre | Revisão das questões afetadas sempre que sair uma diretriz nova (ESC em agosto/setembro, AHA/ACC em novembro) |
