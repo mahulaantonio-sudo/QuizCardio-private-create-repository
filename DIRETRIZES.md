@@ -1,6 +1,6 @@
 # Diretrizes seguidas e plano de atualização
 
-## Em vigor na versão 3.10.0
+## Em vigor na versão 3.11.0
 | Documento | Ano | Usado em |
 |---|---|---|
 | Critérios Internacionais de ECG em atletas (IC25), Drezner et al., BJSM | 2025 (publ. 2026) | Tema 4 e questões de ECG |

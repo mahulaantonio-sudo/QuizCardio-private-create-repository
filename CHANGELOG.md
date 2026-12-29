@@ -1,5 +1,8 @@
 # Novidades
 
+## 3.11.0 – dezembro de 2026
+- **Siglas em cada secção de estudo**: questões, casos, atlas de ECG, lições, SAV, fármacos e doenças mostram um painel "Siglas desta secção" com o significado das siglas que aparecem no texto (dicionário em `src/siglas.js`).
+
 ## 3.10.0 – dezembro de 2026
 - **IC25 atualizado segundo o consenso BJSM 2026** (Drezner et al., 2026;60:1690–1715): aumento auricular isolado passa a verde; desvio do eixo isolado é amarelo; BCRD com TWI até V4 é vermelho; a onda épsilon e a fragmentação do QRS deixam de ser critérios; V1 sai da definição de Q patológica; TWI feminina que atinge V4 é investigada; IMC ≥ 30 com cautela na baixa voltagem; regra dos 50% dos batimentos; WPW no atleta com menos de 18 anos com estudo eletrofisiológico.
 - **+14 questões de ECG** (total 667) e correção de 6 explicações que seguiam o IC17 ou o documento de 2025.

@@ -45,7 +45,7 @@ ATLAS += [dict(k='e12:' + k, n=n, c=c, e=e, g='12') for k, c, n, e in [
   ('stemi', 'r', 'Enfarte inferior (STEMI)', 'Elevação do ST em DII, DIII e aVF com imagem em espelho em DI e aVL.')]]
 bank = dict(version=VERSION, themes=THEMES, questions=out, atlas=ATLAS)
 tpl = open(os.path.join(ROOT, 'src/index.tpl.html'), encoding='utf-8').read()
-for name in ('style.css', 'engine.js', 'lessons.js', 'sav.js', 'farmacos.js', 'doencas.js', 'app.js'):
+for name in ('style.css', 'engine.js', 'lessons.js', 'sav.js', 'farmacos.js', 'doencas.js', 'siglas.js', 'app.js'):
     tpl = tpl.replace('/*@' + name + '@*/', open(os.path.join(ROOT, 'src', name), encoding='utf-8').read())
 tpl = tpl.replace('@BANK@', json.dumps(bank, ensure_ascii=False).replace('</', '<\\/')).replace('@VERSION@', VERSION)
 open(os.path.join(ROOT, 'app/src/main/assets/index.html'), 'w', encoding='utf-8').write(tpl)

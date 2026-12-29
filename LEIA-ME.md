@@ -1,6 +1,6 @@
 # CardioSport – Quiz de Cardiologia Desportiva (Android)
 
-Versão 3.10.0. App de estudo de cardiologia desportiva, atualizada segundo as diretrizes internacionais em vigor (dezembro de 2026). Funciona sem internet.
+Versão 3.11.0. App de estudo de cardiologia desportiva, atualizada segundo as diretrizes internacionais em vigor (dezembro de 2026). Funciona sem internet.
 
 ## O que tem
 - **667 questões em 15 temas** (118 com imagem), incluindo **31 casos clínicos por fases** (27 de desporto e 4 de cardiologia pediátrica) (ECG de 12 derivações e traçados do atleta, painéis de extrassístoles em 4 derivações, esquemas de eco, RMC, angio-TC e DAE). Toque numa imagem para a ampliar.

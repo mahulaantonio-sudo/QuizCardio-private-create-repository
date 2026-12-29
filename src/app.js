@@ -44,6 +44,7 @@ const GUIDE = [
   ['Manual de Cardiologia Desportiva do COI', 'Wilson, Drezner, Sharma (eds.)', 'Base de todos os temas'],
 ];
 const CHANGELOG = [
+  ['3.11.0', 'Siglas: cada secção de estudo (questões, casos, atlas de ECG, lições, SAV, fármacos e doenças) tem um painel "Siglas desta secção" com o significado das siglas que aparecem no texto. Atualiza-se sozinho ao responder ou ao mudar de secção.'],
   ['3.10.0', 'IC25 atualizado segundo o consenso BJSM 2026 (Drezner et al.): aumento auricular passa a verde, desvio do eixo isolado amarelo, BCRD com TWI até V4 vermelho, onda épsilon e fragmentação fora dos critérios, V1 excluída das Q patológicas, TWI feminina até V4 investigada, IMC ≥ 30 com cautela, regra dos 50% dos batimentos, WPW no atleta com menos de 18 anos com estudo eletrofisiológico. +14 questões de ECG. Total: 667 questões.'],
   ['3.9.0', 'Novo tema 15: cardiologia pediátrica e congénita (59 itens), com 4 casos clínicos pediátricos por fases. Diretrizes atualizadas: Kawasaki AHA 2024, cardiopatia congénita no adulto ACC/AHA 2025, IC pediátrica ISHLT 2025, desporto com cardiopatia congénita ESC 2020 e rastreio da tensão arterial desde os 3 anos (ACC/AHA 2026).'],
   ['3.8.0', 'Consenso EAPC 2025 sobre achados anormais do ECG em atletas, consenso FIFA 2026 (futebol profissional) e declaração ACC/AHA 2026 sobre o atleta tático. +56 questões (total: 595) e 5 casos clínicos novos (27). Novos ECG de 12 derivações (BCRE, Brugada, WPW, CAVD, QT longo) e traçado de flutter. Novo Atlas de ECG com todos os traçados e filtro por semáforo.'],
@@ -107,7 +108,21 @@ function pick(pool, n) {
 /* ---------- navegação ---------- */
 let route = 'home';
 function nav(r) { route = r; window.scrollTo(0, 0); render(); }
-function render() { drawNav(); ({ home, lessons: lessonsView, progress, more })[route]?.(); }
+function render() { drawNav(); ({ home, lessons: lessonsView, progress, more })[route]?.(); sigAuto(); }
+/* Siglas (v3.11): painel no fim de cada secção de estudo, com as siglas que aparecem no texto visível.
+   Recalcula após cada render e após cada clique dentro da app (respostas, abrir secções, separadores). */
+function sigAuto() {
+  if (['home', 'progress', 'more', 'result'].includes(route)) { app.querySelector('.sig-auto')?.remove(); return; }
+  const old = app.querySelector('.sig-auto');
+  if (old) old.style.display = 'none';   // fora do texto medido
+  const txt = app.innerText;
+  if (old) old.style.display = '';
+  const key = siglasEm(txt).join(',');
+  if (old && old.dataset.k === key) return;   // mesmas siglas: mantém o painel como estava (aberto ou fechado)
+  old?.remove();
+  if (key) app.insertAdjacentHTML('beforeend', sigBox(txt));
+}
+app.addEventListener('click', e => { if (!e.target.closest('.sig-auto')) setTimeout(sigAuto, 0); });
 function drawNav() {
   $('#nav').style.display = route === 'quiz' ? 'none' : 'flex';
   $('#nav').innerHTML = [['home', '🏠', 'Início'], ['lessons', '🎬', 'Lições'], ['progress', '📊', 'Progresso'], ['more', '⚙️', 'Mais']]
