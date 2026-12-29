@@ -10,8 +10,12 @@ Object.values(CASES).forEach(c => c.steps.sort((a, b) => a.s - b.s));
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const today = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); };
-const ICON = { 1: '🫀', 2: '⚡', 3: '🩺', 4: '📈', 5: '💥', 6: '🧬', 7: '🔌', 8: '🔥', 9: '🌀', 10: '🫁', 11: '💊', 12: '🚑', 13: '🔋', 14: '💉' };
+const ICON = { 1: '🫀', 2: '⚡', 3: '🩺', 4: '📈', 5: '💥', 6: '🧬', 7: '🔌', 8: '🔥', 9: '🌀', 10: '🫁', 11: '💊', 12: '🚑', 13: '🔋', 14: '💉', 15: '🧒' };
 const GUIDE = [
+  ['AHA – Atualização da doença de Kawasaki', 'Jone et al. – Circulation, 2024', 'Risco elevado, IgIV resistente, seguimento ecocardiográfico'],
+  ['ESC – Desporto com cardiopatia congénita (adolescentes e adultos)', 'Budts et al. – Eur Heart J, 2020', 'Avaliação individualizada a partir dos 16 anos'],
+  ['ACC/AHA – Cardiopatia congénita no adulto', 'Gurvitz et al. – JACC/Circulation, 2025', 'Substitui a versão de 2018'],
+  ['ISHLT – Insuficiência cardíaca pediátrica', '2025 (primeira revisão desde 2014)', 'ARNI e iSGLT2 em crianças selecionadas'],
   ['Critérios Internacionais de ECG em atletas (IC25)', 'Drezner, Sharma, Papadakis et al. – BJSM, 2026', 'ECG do atleta, semáforo verde/amarelo/vermelho'],
   ['EAPC/AEPC – Avaliação cardíaca de atletas pediátricos (< 16 anos)', 'Pieles, Cavarretta et al. – Eur Heart J, 2026', 'Rastreio, ECG e eco pediátricos, z-scores'],
   ['ERC – Diretrizes de ressuscitação', 'Resuscitation, 2025', 'SBV, DAE, SAV e cuidados pós-reanimação'],
@@ -40,6 +44,7 @@ const GUIDE = [
   ['Manual de Cardiologia Desportiva do COI', 'Wilson, Drezner, Sharma (eds.)', 'Base de todos os temas'],
 ];
 const CHANGELOG = [
+  ['3.9.0', 'Novo tema 15: cardiologia pediátrica e congénita (59 itens), com 4 casos clínicos pediátricos por fases. Diretrizes atualizadas: Kawasaki AHA 2024, cardiopatia congénita no adulto ACC/AHA 2025, IC pediátrica ISHLT 2025, desporto com cardiopatia congénita ESC 2020 e rastreio da tensão arterial desde os 3 anos (ACC/AHA 2026).'],
   ['3.8.0', 'Consenso EAPC 2025 sobre achados anormais do ECG em atletas, consenso FIFA 2026 (futebol profissional) e declaração ACC/AHA 2026 sobre o atleta tático. +56 questões (total: 595) e 5 casos clínicos novos (27). Novos ECG de 12 derivações (BCRE, Brugada, WPW, CAVD, QT longo) e traçado de flutter. Novo Atlas de ECG com todos os traçados e filtro por semáforo.'],
   ['3.7.0', 'Dois botões novos: Fármacos (86 fichas com família, mecanismo, semivida, eliminação, dose, uso por doença, complicações e associações a evitar) e Doenças cardíacas (25 doenças com diagnóstico, tratamento por fases ligado às fichas, complicações e desporto).'],
   ['3.6.1', 'Três lições animadas de SAV: algoritmo da paragem cardíaca, bradicardia e taquicardia com pulso, e cuidados após o ROSC. Também acessíveis no guia SAV e fármacos.'],

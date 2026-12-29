@@ -1,5 +1,12 @@
 # Novidades
 
+## 3.9.0 – dezembro de 2026
+- **Novo tema 15: Cardiologia pediátrica e congénita** (59 itens): embriologia e adaptação neonatal, sopros inocentes, ECG e síncope na criança, taquicardia supraventricular (PALS 2020), CIA, CIV, canal arterial, canal AV, coartação, Fallot, TGA e atresia tricúspide.
+- **4 casos clínicos pediátricos por fases**: canal arterial num prematuro, Kawasaki com z-score elevado, crise hipóxica em Fallot e coartação reparada num atleta adolescente.
+- **Diretrizes atualizadas**: Kawasaki (AHA 2024: risco elevado, eco aos 2–3 dias, seguimento aos 7 dias, opções de segunda linha), cardiopatia congénita no adulto (ACC/AHA 2025), insuficiência cardíaca pediátrica (ISHLT 2025), desporto com cardiopatia congénita (ESC 2020) e rastreio da tensão arterial a partir dos 3 anos e do IMC a partir dos 2 (ACC/AHA 2026).
+- Total: **654 questões** (119 com imagem), 15 temas.
+- Os conteúdos do livro de 2010 foram reescritos com base nestas diretrizes. Recomenda-se revisão por um pediatra cardiologista.
+
 ## 3.8.0 – dezembro de 2026
 - **Diretrizes novas**: consenso **EAPC 2025 sobre achados anormais do ECG em atletas** (Finocchiaro, Zorzi, Sharma, D'Ascenzi et al., Eur Heart J 2026;47:152–169), **consenso FIFA 2026** sobre rastreio cardíaco e plano de emergência no futebol profissional adulto e **declaração ACC/AHA 2026 sobre o atleta tático** (Dineen et al.). Também os registos RACER de PCR em corridas.
 - **+56 questões (total: 595, 119 com imagem)**, incluindo **5 casos clínicos por fases** (27 no total): futebolista profissional (rastreio FIFA e plano de emergência), maratonista com PR cada vez mais longo, bombeiro de 48 anos com dor torácica (atleta tático), ciclista com BCRE no rastreio e triatleta com flutter auricular.
